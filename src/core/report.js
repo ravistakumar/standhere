@@ -8,7 +8,8 @@ export function judge(recipe) {
   const points = solids.map((s) => skin(s, 6)), low = points.map((p) => Math.min(...p.map((q) => q[2]))), held = solids.map((s, i) => low[i] <= 0.12 || s.look.floats === true), slack = 0.12 / Math.min(1, Math.max(0.2, f.scale));
   const inside = (q) => recipe.holes.some((h) => Math.abs(q[0] - h.at[0]) <= h.size[0] / 2 && Math.abs(q[1] - h.at[1]) <= h.size[1] / 2);
   solids.forEach((s, i) => { if (low[i] < -0.12 && s.look.floats !== true) held[i] = !inside(s.c) || recipe.holes.some((h) => low[i] <= -h.depth + 0.3); });
-  const touch = (i, j) => points[i].some((p) => holds(solids[j], p, slack)) || points[j].some((p) => holds(solids[i], p, slack));
+  const apart = (a, b) => Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1], a.c[2] - b.c[2]) > a.far + b.far + slack * 2;
+  const touch = (i, j) => !apart(solids[i], solids[j]) && (points[i].some((p) => holds(solids[j], p, slack)) || points[j].some((p) => holds(solids[i], p, slack)));
   for (let again = true; again;) { again = false; for (let i = 0; i < solids.length; i++) if (!held[i]) for (let j = 0; j < solids.length; j++) if (held[j] && touch(i, j)) { held[i] = again = true; break; } }
   const loose = [...new Set(solids.filter((_, i) => !held[i]).map((s) => s.id))];
   for (const id of loose.slice(0, 5)) { const z = Math.min(...low.filter((_, i) => solids[i].id === id)); problems.push(`"${names[id]}" hangs in the air${z > 0 ? `, ${z.toFixed(1)} cm above the paper` : ""}, and touches nothing. Move it until it rests on something, or add "floats": true if that is the idea.`); }

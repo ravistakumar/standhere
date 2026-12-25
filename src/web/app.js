@@ -1,5 +1,5 @@
 import { parseRecipe, RecipeError } from "../core/recipe.js";
-import { stage, draw, drawNow, EYE, PAPER } from "../core/draw.js";
+import { stage, draw, EYE, PAPER } from "../core/draw.js";
 import { judge } from "../core/report.js";
 import { chatPrompt, changePrompt, fixPrompt } from "../core/prompt.js";
 import { viewer, frame, AIM } from "./view.js";
@@ -71,6 +71,8 @@ function hasWindows(s) {
   let left = 0; for (let k = 0; k < n; k++) if (!seen[k] && open(k)) left++; return left > (w / PAPER[0]) ** 2 * 0.2;
 }
 const rest = () => new Promise((r) => setTimeout(r));
+// Draws in short turns, so that the page never freezes. Stops when "drop" says so.
+async function slowly(g, drop, tell) { for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) return value; if (performance.now() > until) { tell?.(value); await rest(); if (drop?.()) return null; until = performance.now() + 30; } } }
 async function open(input, { key = null, shared = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
@@ -79,7 +81,7 @@ async function open(input, { key = null, shared = false } = {}) {
   }
   current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   here = false; trip = null; Object.assign(me, SIDE); words(); document.title = `${recipe.name}, a standhere drawing`; canvas.setAttribute("aria-label", `A sheet of paper on a table. From the right spot you see: ${recipe.name}. ${recipe.line}`);
-  await rest(); const s = drawNow(stage(recipe), 1000); if (job !== busy) return true; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
+  await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return true; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
   const report = judge(recipe); deep = report.deep > report.tall; if (!report.works) trouble("The trick doesn't quite work yet", report.problems); words();
   $("facts").textContent = report.deep > report.tall ? `It seems to go ${report.deep} cm down into the paper.` : `It seems to stand ${report.tall} cm tall.`; makeLink(); return true;
 }
@@ -108,7 +110,7 @@ function forPrint(s) {
 $("print").onclick = async () => {
   if (film || !current || $("print").disabled) return; $("print").disabled = true; const recipe = current;
   try {
-    const g = draw(stage(recipe), 1654); let s; for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) { s = value; break; } if (performance.now() > until) { $("print").textContent = `Drawing ${Math.round(value * 100)}%`; await rest(); until = performance.now() + 30; } }
+    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; });
     const img = $("paper").querySelector("img"); img.src = forPrint(s).toDataURL("image/png"); await img.decode(); $("paper").querySelector(".cut").textContent = !s.cut ? "" : windows ? "Cut along the dashes, windows too. " : "Cut along the dashed line. "; print();
   } finally { $("print").disabled = false; $("print").textContent = "Print it"; }
 };

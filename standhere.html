@@ -399,7 +399,8 @@ function judge(recipe) {
   const points = solids.map((s) => skin(s, 6)), low = points.map((p) => Math.min(...p.map((q) => q[2]))), held = solids.map((s, i) => low[i] <= 0.12 || s.look.floats === true), slack = 0.12 / Math.min(1, Math.max(0.2, f.scale));
   const inside = (q) => recipe.holes.some((h) => Math.abs(q[0] - h.at[0]) <= h.size[0] / 2 && Math.abs(q[1] - h.at[1]) <= h.size[1] / 2);
   solids.forEach((s, i) => { if (low[i] < -0.12 && s.look.floats !== true) held[i] = !inside(s.c) || recipe.holes.some((h) => low[i] <= -h.depth + 0.3); });
-  const touch = (i, j) => points[i].some((p) => holds(solids[j], p, slack)) || points[j].some((p) => holds(solids[i], p, slack));
+  const apart = (a, b) => Math.hypot(a.c[0] - b.c[0], a.c[1] - b.c[1], a.c[2] - b.c[2]) > a.far + b.far + slack * 2;
+  const touch = (i, j) => !apart(solids[i], solids[j]) && (points[i].some((p) => holds(solids[j], p, slack)) || points[j].some((p) => holds(solids[i], p, slack)));
   for (let again = true; again;) { again = false; for (let i = 0; i < solids.length; i++) if (!held[i]) for (let j = 0; j < solids.length; j++) if (held[j] && touch(i, j)) { held[i] = again = true; break; } }
   const loose = [...new Set(solids.filter((_, i) => !held[i]).map((s) => s.id))];
   for (const id of loose.slice(0, 5)) { const z = Math.min(...low.filter((_, i) => solids[i].id === id)); problems.push(`"${names[id]}" hangs in the air${z > 0 ? `, ${z.toFixed(1)} cm above the paper` : ""}, and touches nothing. Move it until it rests on something, or add "floats": true if that is the idea.`); }
@@ -570,7 +571,7 @@ return { EXAMPLES };
 // src/web/app.js
 const m0 = await (async () => {
 const { parseRecipe, RecipeError } = m1;
-const { stage, draw, drawNow, EYE, PAPER } = m3;
+const { stage, draw, EYE, PAPER } = m3;
 const { judge } = m5;
 const { chatPrompt, changePrompt, fixPrompt } = m6;
 const { viewer, frame, AIM } = m7;
@@ -642,6 +643,8 @@ function hasWindows(s) {
   let left = 0; for (let k = 0; k < n; k++) if (!seen[k] && open(k)) left++; return left > (w / PAPER[0]) ** 2 * 0.2;
 }
 const rest = () => new Promise((r) => setTimeout(r));
+// Draws in short turns, so that the page never freezes. Stops when "drop" says so.
+async function slowly(g, drop, tell) { for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) return value; if (performance.now() > until) { tell?.(value); await rest(); if (drop?.()) return null; until = performance.now() + 30; } } }
 async function open(input, { key = null, shared = false } = {}) {
   let recipe;
   try { recipe = parseRecipe(input); } catch (e) {
@@ -650,7 +653,7 @@ async function open(input, { key = null, shared = false } = {}) {
   }
   current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   here = false; trip = null; Object.assign(me, SIDE); words(); document.title = `${recipe.name}, a standhere drawing`; canvas.setAttribute("aria-label", `A sheet of paper on a table. From the right spot you see: ${recipe.name}. ${recipe.line}`);
-  await rest(); const s = drawNow(stage(recipe), 1000); if (job !== busy) return true; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
+  await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return true; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
   const report = judge(recipe); deep = report.deep > report.tall; if (!report.works) trouble("The trick doesn't quite work yet", report.problems); words();
   $("facts").textContent = report.deep > report.tall ? `It seems to go ${report.deep} cm down into the paper.` : `It seems to stand ${report.tall} cm tall.`; makeLink(); return true;
 }
@@ -679,7 +682,7 @@ function forPrint(s) {
 $("print").onclick = async () => {
   if (film || !current || $("print").disabled) return; $("print").disabled = true; const recipe = current;
   try {
-    const g = draw(stage(recipe), 1654); let s; for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) { s = value; break; } if (performance.now() > until) { $("print").textContent = `Drawing ${Math.round(value * 100)}%`; await rest(); until = performance.now() + 30; } }
+    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; });
     const img = $("paper").querySelector("img"); img.src = forPrint(s).toDataURL("image/png"); await img.decode(); $("paper").querySelector(".cut").textContent = !s.cut ? "" : windows ? "Cut along the dashes, windows too. " : "Cut along the dashed line. "; print();
   } finally { $("print").disabled = false; $("print").textContent = "Print it"; }
 };
