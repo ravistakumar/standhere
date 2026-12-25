@@ -1,0 +1,185 @@
+{
+  "name": "The duck under the paper",
+  "line": "It has been living in there since Tuesday.",
+  "paper": "lines",
+  "holes": [
+    {
+      "shape": "round",
+      "at": [
+        0,
+        7
+      ],
+      "size": [
+        11,
+        9
+      ],
+      "depth": 5,
+      "color": "#b98b5e",
+      "floor": "#4fb3d9",
+      "pattern": "none"
+    }
+  ],
+  "parts": [
+    {
+      "name": "body",
+      "shape": "ball",
+      "size": [
+        5,
+        5.4,
+        3.4
+      ],
+      "at": [
+        0.4,
+        7.6,
+        -5.4
+      ],
+      "color": "#ffd23f"
+    },
+    {
+      "name": "tail",
+      "shape": "cone",
+      "size": [
+        1.6,
+        1.6,
+        2
+      ],
+      "at": [
+        0.4,
+        10,
+        -3.7
+      ],
+      "tilt": -50,
+      "color": "#f5bf1f"
+    },
+    {
+      "name": "left wing",
+      "shape": "ball",
+      "size": [
+        1.2,
+        3.4,
+        2
+      ],
+      "at": [
+        -2,
+        7.8,
+        -4.6
+      ],
+      "color": "#f5bf1f"
+    },
+    {
+      "name": "right wing",
+      "shape": "ball",
+      "size": [
+        1.2,
+        3.4,
+        2
+      ],
+      "at": [
+        2.8,
+        7.8,
+        -4.6
+      ],
+      "color": "#f5bf1f"
+    },
+    {
+      "name": "head",
+      "shape": "ball",
+      "size": [
+        3.2,
+        3.2,
+        3.2
+      ],
+      "at": [
+        0.4,
+        6.2,
+        -2.6
+      ],
+      "color": "#ffd23f"
+    },
+    {
+      "name": "beak",
+      "shape": "ball",
+      "size": [
+        1.7,
+        1.8,
+        0.7
+      ],
+      "at": [
+        0.4,
+        4.5,
+        -1.6
+      ],
+      "color": "#f3722c"
+    },
+    {
+      "name": "eyes",
+      "shape": "ball",
+      "size": [
+        0.6,
+        0.5,
+        0.7
+      ],
+      "at": [
+        -0.4,
+        4.95,
+        -0.9
+      ],
+      "color": "#1f1a24",
+      "repeat": {
+        "count": 2,
+        "step": [
+          1.6,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "ladder sides",
+      "shape": "box",
+      "size": [
+        0.25,
+        0.25,
+        9.5
+      ],
+      "at": [
+        -4.3,
+        8.6,
+        -5
+      ],
+      "tilt": -12,
+      "color": "#d1495b",
+      "repeat": {
+        "count": 2,
+        "step": [
+          1.8,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "rungs",
+      "shape": "box",
+      "size": [
+        1.8,
+        0.2,
+        0.2
+      ],
+      "at": [
+        -3.4,
+        7.75,
+        -4.2
+      ],
+      "color": "#d1495b",
+      "repeat": {
+        "count": 7,
+        "step": [
+          0,
+          0.25,
+          1.18
+        ]
+      }
+    }
+  ]
+}

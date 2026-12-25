@@ -1,0 +1,184 @@
+{
+  "name": "Parking is free here",
+  "line": "They only stopped to borrow a pen.",
+  "paper": "grid",
+  "parts": [
+    {
+      "name": "beam",
+      "shape": "cone",
+      "size": [
+        5.4,
+        5.4,
+        8
+      ],
+      "at": [
+        0,
+        7,
+        0
+      ],
+      "color": "#fff2a8"
+    },
+    {
+      "name": "saucer",
+      "shape": "ball",
+      "size": [
+        9.5,
+        8,
+        2.2
+      ],
+      "at": [
+        0,
+        7,
+        6
+      ],
+      "color": "#9aa5b8"
+    },
+    {
+      "name": "left light",
+      "shape": "ball",
+      "size": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "at": [
+        -2.6,
+        3.7,
+        6.7
+      ],
+      "color": "#ff5d8f"
+    },
+    {
+      "name": "middle light",
+      "shape": "ball",
+      "size": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "at": [
+        0,
+        3.05,
+        6.7
+      ],
+      "color": "#ffd23f"
+    },
+    {
+      "name": "right light",
+      "shape": "ball",
+      "size": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "at": [
+        2.6,
+        3.7,
+        6.7
+      ],
+      "color": "#ff5d8f"
+    },
+    {
+      "name": "dome",
+      "shape": "ball",
+      "size": [
+        4,
+        3.6,
+        3.4
+      ],
+      "at": [
+        0,
+        7,
+        6.9
+      ],
+      "color": "#8fe3d4"
+    },
+    {
+      "name": "pilot",
+      "shape": "ball",
+      "size": [
+        1.6,
+        1.2,
+        1.6
+      ],
+      "at": [
+        0,
+        5.3,
+        8.2
+      ],
+      "color": "#7bd34a"
+    },
+    {
+      "name": "pilot eyes",
+      "shape": "ball",
+      "size": [
+        0.45,
+        0.3,
+        0.6
+      ],
+      "at": [
+        -0.35,
+        4.75,
+        8.75
+      ],
+      "color": "#1f1a24",
+      "repeat": {
+        "count": 2,
+        "step": [
+          0.7,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "pencil",
+      "shape": "cylinder",
+      "size": [
+        0.7,
+        0.7,
+        3.4
+      ],
+      "at": [
+        0.3,
+        2.6,
+        1.5
+      ],
+      "lean": 24,
+      "color": "#f9a620",
+      "floats": true
+    },
+    {
+      "name": "pencil tip",
+      "shape": "cone",
+      "size": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "at": [
+        -0.57,
+        2.6,
+        0.79
+      ],
+      "lean": 204,
+      "color": "#f3d9b1"
+    },
+    {
+      "name": "eraser",
+      "shape": "cylinder",
+      "size": [
+        0.72,
+        0.72,
+        0.6
+      ],
+      "at": [
+        1.12,
+        2.6,
+        4.73
+      ],
+      "lean": 24,
+      "color": "#ff5d8f"
+    }
+  ]
+}

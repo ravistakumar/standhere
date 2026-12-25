@@ -1,0 +1,211 @@
+{
+  "name": "The castle on my homework",
+  "line": "It was a maths sheet this morning.",
+  "paper": "grid",
+  "parts": [
+    {
+      "name": "hill",
+      "shape": "cylinder",
+      "size": [
+        12,
+        9,
+        0.6
+      ],
+      "at": [
+        0,
+        6,
+        0
+      ],
+      "color": "#7fb069"
+    },
+    {
+      "name": "keep",
+      "shape": "box",
+      "size": [
+        4.4,
+        3.6,
+        6.5
+      ],
+      "at": [
+        0,
+        7,
+        0.6
+      ],
+      "color": "#c9c5bd",
+      "pattern": "bricks",
+      "pattern_color": "#a8a297"
+    },
+    {
+      "name": "battlements",
+      "shape": "box",
+      "size": [
+        0.8,
+        0.8,
+        0.8
+      ],
+      "at": [
+        -1.8,
+        5.6,
+        7.1
+      ],
+      "color": "#c9c5bd",
+      "repeat": {
+        "count": 4,
+        "step": [
+          1.2,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "left tower",
+      "shape": "cylinder",
+      "size": [
+        2.4,
+        2.4,
+        8
+      ],
+      "at": [
+        -3.4,
+        6.2,
+        0.6
+      ],
+      "color": "#dcd8cf",
+      "pattern": "bricks",
+      "pattern_color": "#b8b2a6"
+    },
+    {
+      "name": "right tower",
+      "shape": "cylinder",
+      "size": [
+        2.4,
+        2.4,
+        6.6
+      ],
+      "at": [
+        3.4,
+        6.2,
+        0.6
+      ],
+      "color": "#dcd8cf",
+      "pattern": "bricks",
+      "pattern_color": "#b8b2a6"
+    },
+    {
+      "name": "left roof",
+      "shape": "cone",
+      "size": [
+        3.1,
+        3.1,
+        3
+      ],
+      "at": [
+        -3.4,
+        6.2,
+        8.6
+      ],
+      "color": "#d1495b"
+    },
+    {
+      "name": "right roof",
+      "shape": "cone",
+      "size": [
+        3.1,
+        3.1,
+        3
+      ],
+      "at": [
+        3.4,
+        6.2,
+        7.2
+      ],
+      "color": "#d1495b"
+    },
+    {
+      "name": "flagpole",
+      "shape": "cylinder",
+      "size": [
+        0.16,
+        0.16,
+        1.6
+      ],
+      "at": [
+        -3.4,
+        6.2,
+        11.3
+      ],
+      "color": "#5b4636"
+    },
+    {
+      "name": "flag",
+      "shape": "box",
+      "size": [
+        1.5,
+        0.1,
+        0.8
+      ],
+      "at": [
+        -2.6,
+        6.2,
+        12
+      ],
+      "color": "#ffd23f"
+    },
+    {
+      "name": "door",
+      "shape": "box",
+      "size": [
+        1.7,
+        0.3,
+        2.4
+      ],
+      "at": [
+        0,
+        5.1,
+        0.6
+      ],
+      "color": "#6b4226",
+      "pattern": "bars",
+      "pattern_color": "#57341d"
+    },
+    {
+      "name": "window",
+      "shape": "box",
+      "size": [
+        0.6,
+        0.2,
+        1.1
+      ],
+      "at": [
+        -1.2,
+        5.15,
+        4.4
+      ],
+      "color": "#2f3e5c",
+      "repeat": {
+        "count": 2,
+        "step": [
+          2.4,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "path",
+      "shape": "box",
+      "size": [
+        1.6,
+        3.2,
+        0.12
+      ],
+      "at": [
+        0,
+        3.5,
+        0.55
+      ],
+      "color": "#e8d8a8"
+    }
+  ]
+}

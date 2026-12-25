@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>standhere: drawings that stand up off the paper</title>
+<meta name="description" content="Ask any AI for a drawing that stands up off the paper when you look from the right spot. Print it, free.">
+<meta property="og:title" content="From one spot, this drawing stands up">
+<meta property="og:description" content="Walk around the table and find it. Then print your own. Free, works with any chatbot.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447c9'/%3E%3Cpath d='M4 25 9 15h14l5 10z' fill='%23fff'/%3E%3Cpath d='M11 21V9l5-4 5 4v12z' fill='%23ffd23f' stroke='%231a1833' stroke-width='1.500'/%3E%3C/svg%3E">
+<style>/*STYLE*/</style>
+</head>
+<body>
+<canvas id="stage" role="img" tabindex="0" aria-label="A sheet of paper on a table"></canvas>
+<div id="words"><h2 id="title"></h2><p id="line"></p><span id="heat" aria-live="polite"></span></div>
+<div id="controls"><button id="go"></button><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<nav id="shelf" aria-label="Example drawings"></nav>
+<aside id="panel">
+  <header>
+    <h1>standhere</h1>
+    <p>Ask any AI for a drawing that stands up off the paper. Print it, and look from the right spot.</p>
+  </header>
+  <section>
+    <h2>1. What should stand there?</h2>
+    <div class="switch" role="radiogroup" aria-label="Start new or change this drawing">
+      <label><input type="radio" name="mode" value="new" checked><span>A new drawing</span></label>
+      <label><input type="radio" name="mode" value="change"><span>Change this one</span></label>
+    </div>
+    <textarea id="wish" rows="2" maxlength="600" aria-label="Your idea"></textarea>
+    <button id="copy" class="main">Copy it for my AI</button>
+    <p class="hint">Now paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>, <a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a> or any other chatbot.</p>
+  </section>
+  <section>
+    <h2>2. Bring back the answer</h2>
+    <textarea id="answer" rows="3" spellcheck="false" aria-label="Your AI's answer" placeholder="Paste your AI's whole answer here"></textarea>
+    <div id="trouble" role="alert" hidden>
+      <h3></h3>
+      <button id="fix">Copy a fix request for my AI</button>
+      <ul></ul>
+    </div>
+  </section>
+  <section>
+    <h2>3. Do it for real</h2>
+    <p class="hint">Print it, cut along the dashed line, lay it flat. Then look through your phone's camera from the spot.</p>
+    <button id="print" class="main">Print it</button>
+    <div class="row"><button id="film">Save a video</button><button id="share">Copy the link</button></div>
+    <p id="facts" class="hint" aria-live="polite"></p>
+  </section>
+</aside>
+<div id="paper"><img alt=""><div><ol><li><span class="cut"></span>Fold this strip under, and lay the paper flat.</li><li>Hold your phone <b>30 cm (12 in)</b> up and <b>23.5 cm (9 in)</b> in front of the fold.</li><li>Look at its screen, and move a little until it looks real.</li></ol><p><i></i> This line must be 5 cm long. If not, print again at 100%.<em>standhere</em></p>
+<svg viewBox="-8 0 158 84" fill="none" stroke="#1a1833" stroke-width="1.6"><path d="M4 74h142"/><path d="M74 72h66" stroke="#2447c9" stroke-width="4"/><path d="M34 14v60M34 66h40" stroke-dasharray="3 3"/><path d="m40 14 74 56" stroke="#e4572e"/><rect x="26" y="2" width="7" height="20" rx="2" transform="rotate(37 30 12)" fill="#1a1833"/><g fill="#1a1833" stroke="none" font-size="11" font-weight="700"><text x="-6" y="50">30 cm</text><text x="38" y="62">23.5 cm</text></g></svg></div></div>
+<div id="toast" role="status"></div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+# standhere
+
+**Ask any AI for a drawing that stands up off the paper when you look from the right spot.**
+
+![A flat sheet of paper with a stretched robot on it. The view moves around the table until the robot seems to stand on the paper](docs/demo.gif)
+
+It is one flat print. The picture is stretched so exactly that from one spot your eye sees a solid thing standing on the table, or a hole going down into it. Your AI designs the scene. standhere works out the stretching, the shadows and the cutting line, and checks that the trick works.
+
+Your name in block letters. Your dog on a pile of stolen socks. A duck that lives under your homework.
+
+## Make one
+
+1. Open [`standhere.html`](standhere.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+2. Say what should stand there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
+3. Paste the answer back. Walk around the table until you find the spot.
+4. Print it, cut along the dashed line, fold the strip under, lay it flat and look through your phone's camera.
+
+standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+
+![A duck at the bottom of a round hole in a sheet of lined paper, with a ladder sticking out](docs/page.png)
+
+## Where to look from
+
+Hold the phone **30 cm (12 in) above the table** and **23.5 cm (9 in) in front of the paper**. An A4 sheet is almost exactly 30 cm long, so a second one can be your ruler. The steps are also printed on a strip at the bottom of the page, which you fold under.
+
+- Print at 100%, not "fit to page". A line at the bottom should be 5 cm long. A4 and Letter both work.
+- A phone camera works best, because it has one eye. Without a phone, close one of yours.
+- Put a real thing next to it, such as a pencil or a cup. It makes the drawing look more real.
+
+## Let your AI agent do all of it
+
+You need [Node.js](https://nodejs.org) 20 or newer and a copy of this repository. There is nothing else to install.
+
+**Apps that support MCP** (Claude Desktop, Cursor and many others): add this to the app's MCP settings, with your own path.
+
+```json
+{
+  "mcpServers": {
+    "standhere": { "command": "node", "args": ["/path/to/standhere/bin/standhere.mjs", "mcp"] }
+  }
+}
+```
+
+Then say "make a drawing of my name that stands up off the paper". The AI gets a preview picture of what you will see from the right spot, so it can look at its own drawing and improve it. The page lands in a `standhere` folder in your home folder.
+
+**Coding agents** (Claude Code, Codex and others that read skills): point the agent at [`skills/standhere/SKILL.md`](skills/standhere/SKILL.md).
+
+**Scripts:**
+
+```bash
+node bin/standhere.mjs make examples/duck.json --picture
+```
+
+It writes the page and a preview picture, and exits with 0 when the trick works and 1 when the recipe needs changes, and says which. `--json` prints the same as data.
+
+## What a recipe looks like
+
+The AI only writes simple shapes, in centimetres. This is a complete drawing:
+
+```json
+{
+  "name": "A very small house",
+  "line": "Two rooms, no view.",
+  "paper": "grid",
+  "parts": [
+    { "name": "walls", "shape": "box", "size": [5, 4, 4], "at": [0, 6, 0], "color": "#ffe0a3" },
+    { "name": "roof", "shape": "roof", "size": [6, 5, 3], "at": [0, 6, 4], "color": "#e4572e" },
+    { "name": "door", "shape": "box", "size": [1.2, 0.2, 2.2], "at": [0, 3.9, 0], "color": "#2e6f95" }
+  ]
+}
+```
+
+There are boxes, balls, cylinders, cones, pyramids, roofs, cups and letters, with patterns, and holes in the paper to put things in. The full format is in the [guide the AI reads](skills/standhere/SKILL.md), and there are six drawings to start from in [`examples`](examples).
+
+## Good to know
+
+- **Why does it look wrong from everywhere else?** Because it is flat. For each dot on the paper, standhere follows a straight line from your eye through the paper and draws what that line would hit. From any other place, the lines no longer fit. Artists call this anamorphosis.
+- **What does it check?** That nothing hangs in the air by accident, that every part can be seen, and that the scene is tall or deep enough to fool you. If something is wrong, the page writes a fix request for your AI.
+- **Can it use a photo?** No. It only draws scenes made of simple shapes.
+
+## Licence
+
+[MIT](LICENSE). The drawings you make are yours.

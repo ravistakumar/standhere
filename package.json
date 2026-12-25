@@ -1,0 +1,15 @@
+{
+  "name": "standhere",
+  "version": "0.1.0",
+  "description": "Ask any AI for a drawing that stands up off the paper when you look from the right spot.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Ravi Subedi",
+  "bin": { "standhere": "bin/standhere.mjs" },
+  "engines": { "node": ">=20" },
+  "files": ["bin", "src", "examples", "skills", "standhere.html"],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/draw.test.mjs test/recipe.test.mjs test/tools.test.mjs"
+  }
+}
