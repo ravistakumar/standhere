@@ -41,6 +41,7 @@ const list = (l) => l.map((x) => `- ${x}`).join("\n");
 function call(name, args) {
   if (name === "drawing_guide") return say(`${GUIDE}\n\nEXAMPLE\n${EXAMPLE}`);
   const folder = args?.folder ?? path.join(os.homedir(), "standhere");
+  if (/^[\\/]{2}/.test(folder)) return say('"folder" should be on this computer, not a network address.', true); // on Windows, opening one signs in to that server
   if (typeof folder !== "string" || !path.isAbsolute(folder)) return say('"folder" should be an absolute path.', true);
   try {
     const r = saveDrawing(args?.recipe, folder);
