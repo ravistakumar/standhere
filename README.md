@@ -2,6 +2,8 @@
 
 **Ask any AI for a drawing that stands up off the paper when you look from the right spot.**
 
+**[Open standhere](https://ravistakumar.github.io/standhere/)** on your phone or computer. Nothing to install, no account.
+
 ![A flat sheet of paper with a stretched robot on it. The view moves around the table until the robot seems to stand on the paper](docs/demo.gif)
 
 It is one flat print. The picture is stretched so exactly that from one spot your eye sees a solid thing standing on the table, or a hole going down into it. Your AI designs the scene. standhere works out the stretching, the shadows and the cutting line, and checks that the trick works.
@@ -10,12 +12,12 @@ Your name in block letters. Your dog on a pile of stolen socks. A duck that live
 
 ## Make one
 
-1. Open [`standhere.html`](standhere.html) here on GitHub, press the download button at the top right of the file, and open the saved file in your browser. It is the whole app, and it works offline.
+1. [Open standhere](https://ravistakumar.github.io/standhere/).
 2. Say what should stand there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
 3. Paste the answer back. Walk around the table until you find the spot.
 4. Print it, cut along the dashed line, fold the strip under, lay it flat and look through your phone's camera.
 
-standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
+The whole app is one file, so you can also keep it: open [`standhere.html`](standhere.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
 ![A duck at the bottom of a round hole in a sheet of lined paper, with a ladder sticking out](docs/page.png)
 
@@ -77,6 +79,7 @@ There are boxes, balls, cylinders, cones, pyramids, roofs, cups and letters, wit
 - **Why does it look wrong from everywhere else?** Because it is flat. For each dot on the paper, standhere follows a straight line from your eye through the paper and draws what that line would hit. From any other place, the lines no longer fit. Artists call this anamorphosis.
 - **What does it check?** That nothing hangs in the air by accident, that every part can be seen, and that the scene is tall or deep enough to fool you. If something is wrong, the page writes a fix request for your AI.
 - **Can it use a photo?** No. It only draws scenes made of simple shapes.
+- **How sure is it?** The tests check that every drawn point lies on the straight line from your eye to the thing you should see. Nobody has looked at a printed one through a real camera yet. If yours goes wrong, please [open an issue](https://github.com/ravistakumar/standhere/issues) with a photo.
 
 ## Licence
 
