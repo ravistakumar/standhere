@@ -1,10 +1,12 @@
 # standhere
 
-**Ask any AI for a drawing that stands up off the paper when you look from the right spot.**
+**Ask any AI for a drawing that stands up off the paper, or sinks into it, when you look from the right spot.**
 
 **[Open standhere](https://ravistakumar.github.io/standhere/)** on your phone or computer. Nothing to install, no account.
 
-![A flat sheet of paper with a stretched robot on it. The view moves around the table until the robot seems to stand on the paper](docs/demo.gif)
+[![Someone types an idea into standhere, copies it for their AI, and the AI writes a small recipe. They paste the recipe back, and the view moves around a sheet of paper until a duck sits in a deep hole in it. Then the printed sheet slides in.](docs/film.gif)](docs/film.mp4)
+
+<sub>24 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/duck.json).</sub>
 
 It is one flat print. The picture is stretched so exactly that from one spot your eye sees a solid thing standing on the table, or a hole going down into it. Your AI designs the scene. standhere works out the stretching, the shadows and the cutting line, and checks that the trick works.
 
@@ -13,13 +15,24 @@ Your name in block letters. Your dog on a pile of stolen socks. A duck that live
 ## Make one
 
 1. [Open standhere](https://ravistakumar.github.io/standhere/).
-2. Say what should stand there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot.
-3. Paste the answer back. Walk around the table until you find the spot.
-4. Print it, cut along the dashed line, fold the strip under, lay it flat and look through your phone's camera.
+2. Say what should stand there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
+3. Paste the answer back. Drag the picture on the screen until it pops into shape, or press **Take me to the spot**.
+4. Press **Print it**, cut along the dashed line and any dashed windows, fold the strip under and lay it flat. Hold your phone 30 cm (12 in) up and 23.5 cm (9 in) in front of the paper, and look at its screen.
 
 The whole app is one file, so you can also keep it: open [`standhere.html`](standhere.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
 
-![A duck at the bottom of a round hole in a sheet of lined paper, with a ladder sticking out](docs/page.png)
+![A flat sheet of paper with a stretched robot on it. The view moves around the table until the robot seems to stand on the paper](docs/demo.gif)
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Your idea] --> B[Your AI writes<br/>a small recipe]
+    B --> C[standhere<br/>stretches the picture and checks the trick]
+    C -->|good| D[Print it, find the spot]
+    C -->|a problem| E[A message to paste<br/>back to your AI]
+    E --> B
+```
 
 ## Where to look from
 
@@ -57,6 +70,9 @@ It writes the page and a preview picture, and exits with 0 when the trick works 
 
 ## What a recipe looks like
 
+<details>
+<summary>See a complete example</summary>
+
 The AI only writes simple shapes, in centimetres. This is a complete drawing:
 
 ```json
@@ -73,6 +89,8 @@ The AI only writes simple shapes, in centimetres. This is a complete drawing:
 ```
 
 There are boxes, balls, cylinders, cones, pyramids, roofs, cups and letters, with patterns, and holes in the paper to put things in. The full format is in the [guide the AI reads](skills/standhere/SKILL.md), and there are six drawings to start from in [`examples`](examples).
+
+</details>
 
 ## Good to know
 
