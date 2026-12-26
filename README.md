@@ -15,8 +15,8 @@ Your name in block letters. Your dog on a pile of stolen socks. A duck that live
 ## Make one
 
 1. [Open standhere](https://ravistakumar.github.io/standhere/).
-2. Say what should stand there and press **Copy it for my AI**. Paste that into ChatGPT, Claude, Gemini or any other chatbot. The answer looks like code. That is right: copy all of it.
-3. Paste the answer back. Drag the picture on the screen until it pops into shape, or press **Take me to the spot**.
+2. Say what should stand there and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
+3. Come back and press **Paste the answer**. Drag the picture on the screen until it pops into shape, or press **Take me to the spot**.
 4. Press **Print it**, cut along the dashed line and any dashed windows, fold the strip under and lay it flat. Hold your phone 30 cm (12 in) up and 23.5 cm (9 in) in front of the paper, and look at its screen.
 
 The whole app is one file, so you can also keep it: open [`standhere.html`](standhere.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.
