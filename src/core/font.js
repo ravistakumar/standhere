@@ -5,7 +5,7 @@ const G = {
   "!": "2,6 2,2|2,0 2,0", "?": "0,5 1,6 3,6 4,5 4,4 2,2.800 2,2|2,0 2,0", "-": "0.800,3 3.200,3", ".": "2,0 2,0", "'": "2,6 2,4.800", "&": "4,0 1,4 1,5.300 2,6 3,5.300 3,4.300 0,2 0,1 1,0 2.500,0 4,2", "♥": "2,0 0,3.500 0,5 1,6 2,5 3,6 4,5 4,3.500 2,0",
 };
 export const LETTERS = Object.keys(G).join("");
-const wide = (ch) => (ch === "I" || ch === "!" || ch === "." || ch === "'" ? 2.4 : ch === "1" || ch === "-" ? 2.4 : 4);
+export const wide = (ch) => (ch === "I" || ch === "!" || ch === "." || ch === "'" ? 2.4 : ch === "1" || ch === "-" ? 2.4 : 4);
 // The strokes of a word that is `width` wide and `height` high, measured from its middle.
 export function strokes(text, width, height) {
   const chars = [...text], gap = 2.1, total = chars.reduce((a, c) => a + (c === " " ? 1.6 : wide(c)) + gap, -gap) + 1.1, sx = width / total, thick = Math.min(sx, height / 7.1) * 1.1, sz = (height - thick) / 6, out = [];

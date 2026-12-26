@@ -1,6 +1,6 @@
 # standhere
 
-**Ask any AI for a drawing that stands up off the paper, or sinks into it, when you look from the right spot.**
+**Make somebody's name stand up off the paper. It is a flat drawing, and it only works from one spot. Send it to them and let them find it, or print it.**
 
 **[Open standhere](https://ravistakumar.github.io/standhere/)** on your phone or computer. Nothing to install, no account.
 
@@ -8,15 +8,23 @@
 
 <sub>24 seconds, no sound. [Sharper video](docs/film.mp4). The page is real. The chat is a mock-up, and its answer is [one of the examples](examples/duck.json).</sub>
 
-It is one flat print. The picture is stretched so exactly that from one spot your eye sees a solid thing standing on the table, or a hole going down into it. Your AI designs the scene. standhere works out the stretching, the shadows and the cutting line, and checks that the trick works.
+It is one flat print. The picture is stretched so exactly that from one spot your eye sees a solid thing standing on the table, or a hole going down into it. You type a name, or your AI designs a whole scene. standhere works out the stretching, the shadows and the cutting line, and checks that the trick works.
 
 Your name in block letters. Your dog on a pile of stolen socks. A duck that lives under your homework.
 
-## Make one
+## Make one for somebody
 
-1. [Open standhere](https://ravistakumar.github.io/standhere/).
+1. [Open standhere](https://ravistakumar.github.io/standhere/) and press **Make one**. Type their name, up to 12 letters.
+2. Pick up to three friends to sit on it: a fox, a penguin, a cake, a rocket and eight more. Write a message and pick the colors.
+3. Press **Send it**. The link holds the whole drawing, and nothing is stored anywhere else.
+
+Your friend sees a stretched drawing on a table and walks around it with a finger. When they find the spot, the name stands up and your message appears. **Print it** gives the same drawing on paper.
+
+## Ask your AI for any other one
+
+1. [Open standhere](https://ravistakumar.github.io/standhere/). On a computer, press **Or ask an AI for one**. On a phone, scroll down.
 2. Say what should stand there and tap **ChatGPT**, **Claude** or **Gemini**. Your request is copied and the chat opens: paste it there and send it. Any other chatbot works too. The answer looks like code. That is right: copy all of it.
-3. Come back and press **Paste the answer**. Drag the picture on the screen until it pops into shape, or press **Take me to the spot**.
+3. Come back and press **Paste the answer**. Drag the picture on the screen until it pops into shape, or press **Take me there**.
 4. Press **Print it**, cut along the dashed line and any dashed windows, fold the strip under and lay it flat. Hold your phone 30 cm (12 in) up and 23.5 cm (9 in) in front of the paper, and look at its screen.
 
 The whole app is one file, so you can also keep it: open [`standhere.html`](standhere.html) here on GitHub, press the download button, and open the saved file on your computer. It works offline. standhere itself sends nothing anywhere: the only thing that sees your idea is the chatbot you paste it into.

@@ -4,23 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="home" content="https://ravistakumar.github.io/standhere/">
-<title>standhere: drawings that stand up off the paper</title>
-<meta name="description" content="Ask any AI for a drawing that stands up off the paper when you look from the right spot. Print it, free.">
-<meta property="og:title" content="From one spot, this drawing stands up">
-<meta property="og:description" content="Walk around the table and find it. Then print your own. Free, works with any chatbot.">
+<title>standhere: make a name stand up off the paper</title>
+<meta name="description" content="Type a name, pick who sits on it, and send it. It is a flat drawing that only stands up from one spot. Print it too. Free.">
+<meta property="og:title" content="Make a name stand up off the paper">
+<meta property="og:description" content="It is a flat drawing, and it only works from one spot. Send it to a friend and let them find it. Free.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447c9'/%3E%3Cpath d='M4 25 9 15h14l5 10z' fill='%23fff'/%3E%3Cpath d='M11 21V9l5-4 5 4v12z' fill='%23ffd23f' stroke='%231a1833' stroke-width='1.500'/%3E%3C/svg%3E">
 <style>/*STYLE*/</style>
 </head>
 <body>
 <canvas id="stage" role="img" tabindex="0" aria-label="A sheet of paper on a table"></canvas>
-<div id="words"><p id="what">Ask any AI for a drawing that stands up, then print it.</p><h2 id="title"></h2><p id="line"></p><span id="heat" aria-live="polite"></span></div>
-<div id="controls"><button id="go"></button><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="words"><p id="what">standhere</p><h2 id="title"></h2><p id="line"></p><span id="heat" aria-live="polite"></span></div>
+<div id="controls"><button id="go"></button><button id="edit" hidden>Edit</button><button id="sheet" hidden>Print it</button><button id="mine">Make one</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<button id="whole" hidden>Or ask an AI for one</button>
+<div id="hand" aria-hidden="true" hidden>👆</div>
+<div id="bench" hidden></div>
 <nav id="shelf" aria-label="Example drawings"></nav>
 <aside id="panel">
   <header>
-    <h1>standhere</h1>
-    <p>Ask any AI for a drawing that stands up off the paper. Print it, and look from the right spot.</p>
+    <h1>Or ask any AI for something else</h1>
+    <p>A dragon, your dog, a hole in the table. It stands up when you look from the right spot, and you can print it.</p>
   </header>
   <section>
     <h2>1. What should stand there?</h2>

@@ -62,9 +62,9 @@ ${EXAMPLE}
 const front = `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<title>standhere: drawings that stand up off the paper</title>
-<meta property="og:title" content="From one spot, this drawing stands up">
-<meta property="og:description" content="Walk around the table and find it. Then print your own. Free, works with any chatbot.">
+<title>standhere: make a name stand up off the paper</title>
+<meta property="og:title" content="Make a name stand up off the paper">
+<meta property="og:description" content="It is a flat drawing, and it only works from one spot. Send it to a friend and let them find it. Free.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://ravistakumar.github.io/standhere/docs/page.png">
 <meta name="twitter:card" content="summary_large_image">

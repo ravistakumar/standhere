@@ -6,10 +6,12 @@ import { viewer, frame, AIM } from "./view.js";
 import { wake, mute, isMuted, tape, found, lost, music } from "./sound.js";
 import { copyNow, send, shelfOf, chatTrip } from "./trip.js";
 import { EXAMPLES } from "./examples.js";
+import { design, clean, hello, SAMPLE, MOST } from "../core/yours.js";
+import { maker } from "./bench.js";
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), online = location.protocol.startsWith("http"), D = Math.PI / 180;
 const eyes = viewer(canvas), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current = null, sheet = null, problems = [], failed = null, link = "", film = null, here = false, glow = 0, trip = null, busy = 0, points = [], windows = false, deep = false;
+let current = null, sheet = null, problems = [], failed = null, link = "", film = null, here = false, glow = 0, trip = null, busy = 0, points = [], windows = false, deep = false, yours = null, sway = null, seat = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("standhere");
@@ -23,35 +25,40 @@ const R = Math.hypot(EYE[0] - AIM[0], EYE[1] - AIM[1], EYE[2] - AIM[2]), SPOT = 
 const place = ({ a, b }) => [AIM[0] + R * Math.cos(b * D) * Math.sin(a * D), AIM[1] - R * Math.cos(b * D) * Math.cos(a * D), AIM[2] + R * Math.sin(b * D)];
 const off = ({ a, b }) => Math.acos(Math.min(1, Math.sin(b * D) * Math.sin(SPOT.b * D) + Math.cos(b * D) * Math.cos(SPOT.b * D) * Math.cos((a - SPOT.a) * D))) / D;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), mix = (p, q, t) => ({ a: p.a + (q.a - p.a) * t, b: p.b + (q.b - p.b) * t });
-function arrive() { if (here) return; here = true; glow = 1; found(); words(); }
-function leave() { if (!here) return; here = false; lost(); words(); }
+function arrive() { if (here) return; here = true; if (yours && yours.phase !== "gift") return; if (yours) { yours.phase = "found"; party(); } glow = 1; found(); words(); }
+function leave() { if (!here) return; here = false; if (yours) return; lost(); words(); }
 function words() {
-  document.body.classList.toggle("there", here);  if (!current) return; if (problems.length && !here) { $("title").textContent = "Almost there"; $("line").textContent = "Copy the fix request and paste it into your AI."; $("go").textContent = "Take me to the spot"; $("heat").hidden = true; return; }
-  const own = !$("shelf").querySelector("[aria-current=true]:not([data-mine])"); $("title").textContent = here || own ? current.name : deep ? "From one spot, this is a deep hole" : "From one spot, this stands up"; $("line").textContent = here ? current.line : own ? "Drag to find the one spot where it comes alive." : "Drag to walk around the table and find it."; $("go").textContent = here ? "Walk away" : "Take me to the spot"; $("heat").hidden = here;
+  yoursWords(); if (yours) return;
+  document.body.classList.toggle("there", here);  if (!current) return; if (problems.length && !here) { $("title").textContent = "Almost there"; $("line").textContent = "Copy the fix request and paste it into your AI."; $("go").textContent = "Take me there"; $("heat").hidden = true; return; }
+  const own = !$("shelf").querySelector("[aria-current=true]:not([data-mine])"); $("title").textContent = here || own ? current.name : deep ? "From one spot, this is a deep hole" : "This drawing stands up"; $("line").textContent = here ? current.line : own ? "Drag to find the one spot where it comes alive." : "Drag to walk around the table and find it."; $("go").textContent = here ? "Walk away" : "Take me there"; $("heat").hidden = here;
 }
 function heat() { const d = off(me), [t, n] = d > 38 ? ["Cold", 1] : d > 24 ? ["Warmer", 2] : d > 11 ? ["Hot", 3] : ["Very hot", 4]; if ($("heat").textContent !== t) { $("heat").textContent = t; $("heat").dataset.n = n; } }
 const walk = (to, long = 1.7) => { trip = { from: { ...me }, to, t: 0, long: calm ? 0.01 : long }; };
-$("go").onclick = () => { if (film) return; wake(); if (here) { leave(); walk({ ...SIDE }); } else walk(SPOT); };
+$("go").onclick = () => { if (film) return; wake(); if (yours) { $("hand").hidden = true; if (yours.phase === "found") { here = false; yours.phase = "gift"; words(); walk({ ...SIDE }); } else walk(SPOT, 2.6); return; } if (here) { leave(); walk({ ...SIDE }); } else walk(SPOT); };
 
-$("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 let grab = null;
-canvas.addEventListener("pointerdown", (e) => { if (film) return; wake(); trip = null; grab = { x: e.clientX, y: e.clientY, ...me }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointerdown", (e) => { if (film) return; wake(); $("hand").hidden = true; clearTimeout(rested); sway = trip = null; grab = { x: e.clientX, y: e.clientY, ...me }; canvas.setPointerCapture(e.pointerId); });
 // A finger moves you sideways only, because up and down scrolls the page.
 canvas.addEventListener("pointermove", (e) => { if (!grab) return; const k = 0.32; me.a = Math.max(-170, Math.min(170, grab.a - (e.clientX - grab.x) * k)); me.b = e.pointerType === "touch" ? SPOT.b + (SIDE.b - SPOT.b) * Math.min(1, Math.abs(me.a) / 45) : Math.max(16, Math.min(84, grab.b + (e.clientY - grab.y) * k * 0.7)); near(); });
-for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { grab = null; });
+for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { grab = null; back(); });
 function near() { const d = off(me); if (!here && d < 4) { grab = null; walk(SPOT, 0.25); } else if (here && d > 7) leave(); }
-canvas.addEventListener("keydown", (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key]; if (!s || film) return; e.preventDefault(); wake(); trip = null; me.a = Math.max(-170, Math.min(170, me.a + s[0])); me.b = Math.max(16, Math.min(84, me.b + s[1])); near(); });
+canvas.addEventListener("keydown", (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key]; if (!s || film) return; e.preventDefault(); wake(); $("hand").hidden = true; sway = trip = null; back(); me.a = Math.max(-170, Math.min(170, me.a + s[0])); me.b = Math.max(16, Math.min(84, me.b + s[1])); near(); });
 
+// While you make one, and on the first screen, you always come back to the spot after looking around.
+let rested; function back() { clearTimeout(rested); if (yours && !/^(gift|found)$/.test(yours.phase)) rested = setTimeout(() => { if (!grab && yours && !film) { walk(SPOT, 0.9); if (yours.phase !== "make") sway = { t: -0.9 }; } }, 1400); }
+// Shows the trick by itself: it stands, you walk away, it is flat, you come back.
+function swing(dt) { sway.t += dt; if (sway.t < 0) return; const t = sway.t % 8.6, k = t < 2.8 ? 0 : t < 4.8 ? ease((t - 2.8) / 2) : t < 6 ? 1 : ease(1 - Math.min(1, (t - 6) / 2)); Object.assign(me, mix(SPOT, SIDE, k)); }
 let last = 0;
 function tick(now) {
   const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
   if (trip && !film) { trip.t += dt; const k = Math.min(1, trip.t / trip.long); Object.assign(me, mix(trip.from, trip.to, ease(k))); if (k === 1) { const done = trip.to === SPOT; trip = null; if (done) arrive(); } }
-  glow = Math.max(0, glow - dt * 1.6); heat();
+  if (sway && !film && !grab && !trip) swing(dt); glow = Math.max(0, glow - dt * 1.6); heat();
   if (film) film.tick(dt);
   else if (sheet && eyes) {
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const wide = innerWidth > 820, area = wide ? [372 + 40, 158, canvas.clientWidth - 40, canvas.clientHeight - 176] : [14, 160, canvas.clientWidth - 14, canvas.clientHeight - 162];
-    eyes.show(place(me), { ...frame(place(me), points, area, canvas.clientWidth, canvas.clientHeight), glow });
+    const wide = innerWidth > 820, area = yours ? roomFor(wide) : wide ? [372 + 40, 158, canvas.clientWidth - 40, canvas.clientHeight - 176] : [14, Math.max(160, $("words").getBoundingClientRect().bottom + scrollY + 10), canvas.clientWidth - 14, canvas.clientHeight - 162];
+    const f = frame(place(me), yours && !wide ? points.slice(2) : points, area, canvas.clientWidth, canvas.clientHeight); if (yours && seat) { const k = calm ? 1 : 1 - Math.exp(-dt * 9); f.zoom = seat.zoom + (f.zoom - seat.zoom) * k; f.shift = f.shift.map((v, i) => seat.shift[i] + (v - seat.shift[i]) * k); } seat = f;
+    eyes.show(place(me), { ...f, glow, pen: wide || !yours });
   }
   requestAnimationFrame(tick);
 }
@@ -69,12 +76,12 @@ const rest = () => new Promise((r) => setTimeout(r));
 // Draws in short turns, so that the page never freezes. Stops when "drop" says so.
 async function slowly(g, drop, tell) { for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) return value; if (performance.now() > until) { tell?.(value); await rest(); if (drop?.()) return null; until = performance.now() + 30; } } }
 async function open(input, { key = null, shared = false } = {}) {
-  let recipe;
+  let recipe; if (typeof input === "string" && input.startsWith('{"stand":')) try { showYours(clean(JSON.parse(input).stand), "done", key); return true; } catch { /* then it is read like any other answer */ }
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
     trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a drawing yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["standhere couldn't draw this. Ask your AI for a simpler scene."], { fixable: !shared }); return false;
   }
-  current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
+  if (yours) leaveYours(); current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   here = false; trip = null; Object.assign(me, SIDE); words(); document.title = `${recipe.name}, a standhere drawing`; canvas.setAttribute("aria-label", `A sheet of paper on a table. From the right spot you see: ${recipe.name}. ${recipe.line}`);
   await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return false; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
   const report = judge(recipe); deep = report.deep > report.tall; if (!report.works) trouble("The trick doesn't quite work yet", report.problems); words();
@@ -106,9 +113,9 @@ function forPrint(s) {
 $("print").onclick = async () => {
   if (film || !current || $("print").disabled) return; $("print").disabled = true; const recipe = current;
   try {
-    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; });
+    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; $("sheet").textContent = `${Math.round(part * 100)}%`; });
     const img = $("paper").querySelector("img"); img.src = forPrint(s).toDataURL("image/png"); await img.decode(); $("paper").querySelector(".cut").textContent = !s.cut ? "" : windows ? "Cut along the dashes, windows too. " : "Cut along the dashed line. "; print();
-  } finally { $("print").disabled = false; $("print").textContent = "Print it"; }
+  } finally { $("print").disabled = false; $("print").textContent = $("sheet").textContent = "Print it"; }
 };
 
 // Films the reveal in a square, with sound, right here in the browser.
@@ -148,11 +155,12 @@ async function unpack(s) {
   return out + decoder.decode();
 }
 // The link is made as soon as a drawing opens, because Safari only allows copying right at the click.
-function makeLink() { const r = current; if (online) pack(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#paper=${z}`; }, () => {}); }
+function makeLink() { const r = current, d = yours?.d; if (online) pack(d ?? r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#${d ? "name" : "paper"}=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
 $("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Can they find the spot?", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new drawing."], { fixable: false });
 async function fromLink() {
+  if (location.hash.startsWith("#name=")) { const h = location.hash.match(/^#name=([\w-]{1,4000})$/); try { const d = clean(JSON.parse(await unpack(h[1]))); if (!d.to && !d.pals.length) throw new Error("empty"); showYours(d, "gift"); return true; } catch { brokenLink(); return false; } }
   if (!location.hash.startsWith("#paper=")) return false; const m = location.hash.match(/^#paper=([\w-]+)$/) ?? [];
   try { if (!m[1] || m[1].length > 20000) throw new Error("too long"); return await open(JSON.parse(await unpack(m[1])), { shared: true }); } catch { brokenLink(); return false; }
 }
@@ -169,6 +177,7 @@ function showMine(now = "") {
   });
 }
 $("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+{ const b = document.createElement("button"); b.dataset.key = "name"; b.title = "A name"; b.setAttribute("aria-label", "A name that stands up"); b.textContent = "👧"; b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; showYours(SAMPLE, "sample", "name"); scrollTo({ top: 0 }); }; $("shelf").append(b); }
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
@@ -177,7 +186,47 @@ if (!eyes) toast("This browser can't show the table, but printing works.");
 // On a phone the first screen starts with a way to make your own.
 { const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
 showMine();
+// A name for somebody, made by hand. It is drawn roughly while you type and finely when you stop.
+const bench = maker({ box: $("bench"), full: () => say(`${MOST.pals} friends is all it can carry.`, "Tap one again to take them off."), show: (d, tab) => { showYours(d, "make"); say(...{ who: ["Who is it for?", "Their name gets up off the paper."], pals: ["Who sits on it?", `Pick up to ${MOST.pals} friends.`], note: [d.note.trim() || "What do you want to tell them?", d.note.trim() ? "They read this when they find the spot." : ""], colors: ["Pick the colors.", ""] }[tab]); $("mine").textContent = bench.last ? "Done" : "Next"; } });
+function say(a, b) { $("title").textContent = a; $("line").textContent = b; $("title").classList.toggle("long", a.length > 44); }
+function leaveYours() { yours = sway = seat = null; clearTimeout(rested); bench.leave(); words(); }
+const put = (s) => { sheet = s; eyes?.load(s); points = visible(s); };
+async function sketch(recipe) {
+  const job = ++busy, st = stage(recipe), drop = () => job !== busy; await rest(); const busyNow = yours?.phase === "make", rough = await slowly(draw(st, busyNow ? 460 : 680), drop); if (!rough) return; put(rough);
+  if (busyNow) await new Promise((r) => setTimeout(r, 240)); if (drop()) return; const fine = await slowly(draw(st, 1000), drop); if (fine) { put(fine); windows = hasWindows(fine); }
+}
+function showYours(d, phase, key = null) {
+  const made = design(d), was = yours; if (!was) { trouble("", []); seat = null; } const same = JSON.stringify([current?.parts, current?.paper, current?.paper_color]) === JSON.stringify([made.recipe.parts, made.recipe.paper, made.recipe.paper_color]);
+  current = made.recipe; yours = { d: made.made, phase }; failed = null; link = ""; deep = false; clearTimeout(rested);
+  if (phase === "gift") { here = false; sway = trip = null; Object.assign(me, SIDE); } else if (phase === "make") { sway = null; if (off(me) > 0.5 && !trip) walk(SPOT, 0.8); } else { if (was) walk(SPOT, 0.8); else { trip = null; Object.assign(me, SPOT); } sway = calm ? null : { t: 0 }; }
+  if (!same || !sheet || !was) sketch(made.recipe); if (phase !== "make") bench.leave();
+  canvas.setAttribute("aria-label", `A sheet of paper on a table${yours.d.to ? ` with the name ${yours.d.to}` : ""}. Press the arrow keys to walk around it.`);
+  if (key !== null) for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); document.title = phase === "gift" ? hello(yours.d) : "standhere: make a name stand up off the paper"; $("facts").textContent = ""; words(); if (phase !== "make") makeLink();
+}
+// The part of the screen between the words and the buttons.
+function roomFor(wide) { const top = $("words").getBoundingClientRect().bottom + (getComputedStyle($("words")).position === "fixed" ? 0 : scrollY) + (wide ? 34 : 22), low = yours.phase === "make" ? 284 : yours.phase === "found" ? 116 + canvas.clientHeight * (wide ? 0.05 : 0.1) : yours.phase === "gift" ? 116 : 162; return [wide ? (document.body.classList.contains("solo") ? 60 : 412) : 24, Math.min(top, canvas.clientHeight - low - 120), canvas.clientWidth - (wide ? 60 : 24), canvas.clientHeight - low]; }
+// What the page says, and which buttons are there.
+function yoursWords() {
+  const p = yours?.phase, d = yours?.d, B = document.body.classList; B.toggle("solo", !!yours && !B.contains("open")); B.toggle("yours", !!yours); B.toggle("making", p === "make"); B.toggle("alone", /^(make|gift|found)$/.test(p)); B.toggle("gift", /^(gift|found)$/.test(p)); if (!yours) { $("whole").hidden = $("edit").hidden = $("sheet").hidden = $("hand").hidden = true; $("go").hidden = $("mine").hidden = false; $("mine").textContent = "Make one"; return; }
+  B.remove("there"); $("whole").hidden = !/^(sample|done)$/.test(p) || B.contains("open"); $("go").hidden = !/^(gift|found)$/.test(p); $("go").textContent = p === "found" ? "Again" : "Take me there"; $("edit").hidden = $("sheet").hidden = p !== "done"; $("mine").hidden = p === "gift"; $("heat").hidden = p !== "gift"; $("hand").hidden = p !== "gift";
+  $("mine").textContent = p === "done" ? "Send it" : p === "found" ? "Make one back" : p === "make" ? (bench.last ? "Done" : "Next") : "Make one";
+  if (p === "sample") say("Make a name stand up.", "Hide a message in it and send it to someone."); if (p === "done") say(d.to ? `Ready for ${d.to}.` : "Ready to send.", "They have to find the spot to read your message."); if (p === "gift") say(hello(d), "Drag to walk around the table, until it stands up."); if (p === "found") say(d.note || (d.to ? `You found it, ${d.to}!` : "You found it!"), d.by);
+}
+$("mine").onclick = () => {
+  if (film) return; wake(); const p = yours?.phase;
+  if (p === "make") { if (!bench.next()) { const d = bench.done(); kept.keep({ name: d.to || "Yours", text: JSON.stringify({ stand: d }) }); showMine("mine0"); showYours(d, "done", "mine0"); } return; }
+  if (p === "done") { sendYours(); return; }
+  history.replaceState(null, "", location.pathname + location.search); document.body.classList.remove("open"); scrollTo({ top: 0 }); bench.start(p === "found" ? { to: yours.d.by, by: yours.d.to, pals: ["bunny"] } : null);
+};
+$("edit").onclick = () => { if (!film && yours) bench.start(yours.d); }; $("sheet").onclick = () => $("print").click();
+$("whole").onclick = () => { document.body.classList.add("open"); words(); if (innerWidth <= 820) $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); };
+function sendYours() {
+  const b = $("mine"), done = (t) => { b.textContent = t; if (t === "Copied" && yours?.phase === "done") say("Link copied.", `Now paste it in a chat${yours.d.to ? ` with ${yours.d.to}` : ""}.`); clearTimeout(sendYours.timer); sendYours.timer = setTimeout(() => { if (yours?.phase === "done") b.textContent = "Send it"; }, 3000); };
+  if (link) send({ title: hello(yours.d), url: link, copied: "Copied", say: done }); else send({ title: hello(yours.d), text: JSON.stringify(current), copied: "Copied", say: done });
+}
+// Bits of paper when a friend finds the spot.
+function party() { if (calm) return; const box = document.createElement("div"); box.className = "party"; for (let i = 0; i < 44; i++) { const b = document.createElement("i"), a = Math.random() * 6.28, r = 90 + Math.random() * Math.min(innerWidth, 620) * 0.42; b.style.cssText = `background:${["#ff5d8f", "#ffd23f", "#2ec4b6", "#ffffff", "#a06cf0"][i % 5]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r * 0.8 - 60}px;--r:${Math.random() * 900 - 450}deg;animation-delay:${Math.random() * 0.12}s`; box.append(b); } document.body.append(box); setTimeout(() => box.remove(), 2600); }
 const given = $("drawing-recipe"); // set when an AI agent saved this page with a drawing inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && (await open(given.textContent, { shared: true })))) await open(r, { key }); if (location.hash.startsWith("#paper=")) brokenLink(); }
+if (!(await fromLink())) { if (!(given && (await open(given.textContent, { shared: true })))) { if (kept.away) { const [key, r] = Object.entries(EXAMPLES)[0]; await open(r, { key }); } else showYours(SAMPLE, "sample", "name"); } if (/^#(paper|name)=/.test(location.hash)) brokenLink(); }
 requestAnimationFrame(tick);
 window.standhere = { me, get here() { return here; }, get sheet() { return sheet; } };

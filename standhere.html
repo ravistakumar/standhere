@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="home" content="https://ravistakumar.github.io/standhere/">
-<title>standhere: drawings that stand up off the paper</title>
-<meta name="description" content="Ask any AI for a drawing that stands up off the paper when you look from the right spot. Print it, free.">
-<meta property="og:title" content="From one spot, this drawing stands up">
-<meta property="og:description" content="Walk around the table and find it. Then print your own. Free, works with any chatbot.">
+<title>standhere: make a name stand up off the paper</title>
+<meta name="description" content="Type a name, pick who sits on it, and send it. It is a flat drawing that only stands up from one spot. Print it too. Free.">
+<meta property="og:title" content="Make a name stand up off the paper">
+<meta property="og:description" content="It is a flat drawing, and it only works from one spot. Send it to a friend and let them find it. Free.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232447c9'/%3E%3Cpath d='M4 25 9 15h14l5 10z' fill='%23fff'/%3E%3Cpath d='M11 21V9l5-4 5 4v12z' fill='%23ffd23f' stroke='%231a1833' stroke-width='1.500'/%3E%3C/svg%3E">
 <style>:root { --ink: #1a1833; --deep: #ffffff; --paper: #1a1833; --sun: #ffd23f; --blue: #2447c9; }
@@ -48,6 +48,37 @@ button:hover { border-color: var(--paper); } button:disabled { opacity: .55; cur
 @media (max-width: 820px) { .there #mine { display: block; background: var(--sun); border: 0; } .there #go { background: #fff; border: 0; } .there #go, .there #mine { font-size: 16px; font-weight: 800; white-space: nowrap; border-radius: 99px; padding: 12px 18px; min-height: 52px; } }
 @media (max-width: 350px) { .there #go, .there #mine { font-size: 15px; padding: 12px 10px; } #controls { gap: 6px; } #go { font-size: 17px; padding: 12px 20px; } #shelf { gap: 3px; } #shelf button { width: 46px; } }
 @media (prefers-reduced-motion: reduce) { #toast { transition: none; } }
+/* one that is made by hand */
+.round { flex: none; width: 56px; height: 56px; padding: 13px; border-radius: 50%; border: 0; background: var(--ink); color: #fff; } .round svg { display: block; width: 100%; }
+#controls :is(#mine, #edit, #sheet) { border-radius: 99px; font-size: 19px; font-weight: 800; padding: 12px 26px; min-height: 56px; white-space: nowrap; background: #fff; border-color: #fff; color: var(--ink); } #controls #mine { display: block; } .yours #go { background: #fff; border-color: #fff; color: var(--ink); } .yours #controls #mine, .nothing { background: var(--sun); border-color: var(--sun); color: var(--ink); } .yours.gift:has(#mine:not([hidden])) #go { background: #fff; border-color: #fff; color: var(--ink); }
+.yours #news:not(.big) { display: none; } .yours #title { font-size: clamp(28px, 3.6vw, 50px); text-wrap: balance; overflow-wrap: anywhere; } .yours #title.long { font-size: clamp(22px, 2.8vw, 38px); }
+#whole { position: fixed; z-index: 2; left: 24px; top: 24px; border-radius: 99px; background: #0000003d; border-color: #ffffff66; color: #fff; padding: 9px 18px; }
+.solo:not(.alone) #what { display: block; font-size: 24px; font-weight: 800; letter-spacing: -.04em; text-align: center; margin: 0 0 6px; } .alone #what { display: none; }
+@media (min-width: 821px) { .solo #panel { display: none; } .solo :is(#words, #controls, #shelf) { left: 0; } .solo #toast { left: 50%; } .solo #words { padding: 0 260px; } } @media (min-width: 821px) and (max-width: 1100px) { .solo #words { padding: 0 24px; } #whole { display: none; } }
+.alone :is(#shelf, #panel) { display: none; } .alone #controls { bottom: 28px; } .gift #toast { bottom: 100px; } #words { transition: opacity .5s; } .making #controls { bottom: 218px; } .making #toast { bottom: 272px; }
+#bench { position: fixed; z-index: 3; left: 50%; bottom: 18px; transform: translateX(-50%); width: min(680px, calc(100% - 24px)); background: var(--deep); color: var(--ink); border-radius: 16px; padding: 8px; box-shadow: 0 10px 34px #0005; } #bench button { border: 0; }
+#bench .tabs { display: flex; gap: 4px; } #bench .tabs button { flex: 1 1 0; min-width: 0; padding: 4px 2px; min-height: 46px; font-size: 15px; } #bench .tabs span { margin-right: 6px; } #bench .tabs [aria-selected=true] { background: var(--sun); color: var(--ink); }
+#bench .tray { height: 120px; padding: 8px 0 0; display: flex; flex-direction: column; justify-content: center; gap: 8px; } #bench .row { margin: 0; gap: 6px; padding: 0 4px; } #bench .row button { flex: 1 1 0; min-width: 0; min-height: 46px; padding: 3px 6px; background: #eaf0ff; font-size: 14px; line-height: 1.12; } #bench .row [aria-pressed=true] { box-shadow: inset 0 0 0 3px var(--sun); }
+
+#bench input, #bench textarea { font: 600 17px/1.25 "Avenir Next", "Nunito Sans", "Segoe UI", system-ui, sans-serif; border: 2px solid #b9c6f2; border-radius: 10px; background: #fff; color: var(--ink); height: 48px; padding: 0 12px; resize: none; flex: none; min-width: 0; } #bench textarea { height: 54px; padding: 5px 12px; margin: 0 4px; width: calc(100% - 8px); } #bench input:focus, #bench textarea:focus { outline: 0; border-color: var(--sun); }
+#bench .who label { display: flex; align-items: center; gap: 8px; font-weight: 800; flex: 3 1 0; min-width: 0; }  #bench .who input { flex: 1; width: 0; } #bench .why { font-size: 14.5px; font-weight: 600; text-align: center; color: #5b5d6b; }
+#bench .paints button { display: flex; align-items: center; justify-content: center; } #bench .paints b { width: 15px; height: 24px; } #bench .paints b:first-child { border-radius: 7px 0 0 7px; } #bench .paints b:last-child { border-radius: 0 7px 7px 0; } #bench .walls [aria-pressed=true] { box-shadow: inset 0 0 0 3px #fff, 0 0 0 3px var(--sun); }
+@media (max-width: 820px) {
+  .alone { overflow: hidden; height: 100%; } .alone #stage { position: fixed; height: 100%; } .alone #controls { position: fixed; top: auto; bottom: 24px; } .making #controls { bottom: 200px; } #whole { display: none; } #controls :is(#mine, #edit, #sheet, #go) { font-size: 17px; padding: 12px 20px; min-height: 54px; }
+  #bench { left: 0; bottom: 0; width: 100%; transform: none; border-radius: 16px 16px 0 0; } #bench .tabs button { font-size: 13px; line-height: 1.15; } #bench .tabs span { display: block; margin: 0; font-size: 18px; } #bench input, #bench textarea { font-size: 16px; } #bench .ideas button { font-size: 13px; padding: 3px 4px; }
+  .solo #words { position: absolute; top: 16px; } .alone #words { position: fixed; }
+}
+#bench .ideas button { white-space: normal; text-wrap: balance; }
+@media (max-width: 480px) { .solo #controls { gap: 7px; } #controls :is(#mine, #edit, #sheet, #go) { font-size: 16.5px; padding: 12px 17px; } #controls .round, #sound { width: 52px; height: 52px; padding: 12px; } }
+@media (max-width: 820px) and (max-height: 640px) { .yours #title { font-size: 24px; } .yours #title.long { font-size: 19px; } .yours #line { font-size: 15px; margin-top: 4px; line-height: 1.25; } .nothing { font-size: 20px; } .solo #words { top: 12px; } .solo:not(.alone) #what { font-size: 20px; margin: 0; } }
+@media (max-width: 370px) { #controls { gap: 6px; } #controls :is(#mine, #edit, #sheet, #go) { font-size: 15px; padding: 10px 13px; min-height: 50px; } #controls .round, #sound { width: 50px; height: 50px; padding: 12px; } #bench .paints b { width: 9px; } }
+@media print { #bench, #whole { display: none !important; } }
+#bench .pals { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; padding: 0 2px; } #bench .pals button { min-height: 0; height: 52px; padding: 0; font-size: 30px; line-height: 1; background: #eaf0ff; border-radius: 12px; } #bench .pals [aria-pressed=true] { background: var(--sun); box-shadow: inset 0 0 0 3px var(--ink); }
+#bench .sheets button { border: 2px solid #b9c6f2; background-size: 9px 9px !important; } #bench .sheets .on-grid.pick { background-image: linear-gradient(#73a0dc88 1px, #0000 1px), linear-gradient(90deg, #73a0dc88 1px, #0000 1px); } #bench .sheets .on-lines.pick { background-image: linear-gradient(#73a0dc88 1px, #0000 1px); }
+#hand { position: fixed; z-index: 2; left: 50%; top: 62%; font-size: 54px; pointer-events: none; filter: drop-shadow(0 4px 8px #0007); animation: drag 2.2s ease-in-out infinite; } @keyframes drag { 0%, 100% { transform: translateX(calc(-50% + 70px)); } 50% { transform: translateX(calc(-50% - 70px)); } }
+.party { position: fixed; z-index: 3; left: 50%; top: 42%; pointer-events: none; } .party i { position: absolute; width: 11px; height: 17px; border-radius: 2px; animation: party 2.3s cubic-bezier(.1, .7, .4, 1) both; } @keyframes party { from { transform: translate(0, 0) scale(.2); } 60% { opacity: 1; } to { transform: translate(var(--x), calc(var(--y) + 190px)) rotate(var(--r)); opacity: 0; } }
+.yours #heat { margin-top: 10px; } #shelf { justify-content: safe center; }
+@media (prefers-reduced-motion: reduce) { #hand { animation: none; } } @media print { #hand, .party { display: none !important; } }
 @page { margin: 0; }
 @media print {
   html, body { height: auto; background: #fff; overflow: visible; } body > :not(#paper) { display: none !important; }
@@ -76,17 +107,26 @@ button:hover { border-color: var(--paper); } button:disabled { opacity: .55; cur
 @media (max-width: 820px) { #shelf { padding-left: 10px; padding-right: 10px; } }
 #what { display: none; } @media (max-width: 820px) { #what { display: block; font-size: 14px; font-weight: 600; margin: 0 0 8px; text-align: center; } .friend #what { display: none; } }
 @media (max-width: 820px) { .away #toast { bottom: 96px; } }
+@media (max-width: 820px) { .solo #what { font-size: 24px; margin: 0 0 6px; } .alone #what { display: none; } }
+#shelf #begin { display: none !important; } .yours #title.long { font-size: clamp(25px, 3vw, 42px); }
+@media (max-width: 350px) { .yours #title.long { font-size: 21px; } }
+aside header h1 { font-size: 30px; line-height: 1.1; text-wrap: balance; }
+#shelf:has([aria-current=true]) [data-mine]:not([aria-current=true]) { background: #ffffff2e; color: #fff; }
+#sheet { min-width: 96px; font-variant-numeric: tabular-nums; }
 </style>
 </head>
 <body>
 <canvas id="stage" role="img" tabindex="0" aria-label="A sheet of paper on a table"></canvas>
-<div id="words"><p id="what">Ask any AI for a drawing that stands up, then print it.</p><h2 id="title"></h2><p id="line"></p><span id="heat" aria-live="polite"></span></div>
-<div id="controls"><button id="go"></button><button id="mine">Make your own</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<div id="words"><p id="what">standhere</p><h2 id="title"></h2><p id="line"></p><span id="heat" aria-live="polite"></span></div>
+<div id="controls"><button id="go"></button><button id="edit" hidden>Edit</button><button id="sheet" hidden>Print it</button><button id="mine">Make one</button><button id="sound" aria-label="Turn the sound off"></button></div>
+<button id="whole" hidden>Or ask an AI for one</button>
+<div id="hand" aria-hidden="true" hidden>👆</div>
+<div id="bench" hidden></div>
 <nav id="shelf" aria-label="Example drawings"></nav>
 <aside id="panel">
   <header>
-    <h1>standhere</h1>
-    <p>Ask any AI for a drawing that stands up off the paper. Print it, and look from the right spot.</p>
+    <h1>Or ask any AI for something else</h1>
+    <p>A dragon, your dog, a hole in the table. It stands up when you look from the right spot, and you can print it.</p>
   </header>
   <section>
     <h2>1. What should stand there?</h2>
@@ -179,7 +219,7 @@ function strokes(text, width, height) {
   return out;
 }
 
-return { LETTERS, strokes };
+return { LETTERS, wide, strokes };
 })();
 // src/core/recipe.js
 const m1 = await (async () => {
@@ -546,7 +586,7 @@ return { EXAMPLE, GUIDE, chatPrompt, changePrompt, fixPrompt };
 const m8 = await (async () => {
 // A table with the printed sheet on it, seen from anywhere. The sheet really is flat here: it is one picture on one flat surface.
 const VERT = "attribute vec2 a; varying vec2 v; void main() { v = a; gl_Position = vec4(a, 0., 1.); }";
-const FRAG = `precision highp float; varying vec2 v; uniform vec3 eye, f, r, u; uniform vec2 size, shift; uniform float zoom, glow; uniform sampler2D sheet;
+const FRAG = `precision highp float; varying vec2 v; uniform vec3 eye, f, r, u; uniform vec2 size, shift; uniform float zoom, glow, pen; uniform sampler2D sheet;
 float pencil(vec3 o, vec3 d, out vec3 n, out float s) { // a real pencil next to the paper, to compare with
   vec3 a = vec3(12.6, 1.5, .36), ax = normalize(vec3(.12, 1., 0.)); vec3 q = o - a; float da = dot(d, ax), qa = dot(q, ax); vec3 dp = d - da * ax, qp = q - qa * ax; float A = dot(dp, dp), B = dot(dp, qp), D = B * B - A * (dot(qp, qp) - .13); if (D < 0.) return -1.;
   float t = (-B - sqrt(D)) / A; s = qa + t * da; if (s > 0. && s < 13.5) { n = normalize(qp + t * dp); return t; }
@@ -556,11 +596,11 @@ void main() {
   if (d.z < -.001) { float t = -eye.z / d.z; vec2 g = eye.xy + d.xy * t; fog = clamp((t - 70.) / 160., 0., 1.);
     c = mix(vec3(.15, .3, .84), vec3(.12, .25, .75), smoothstep(12., 60., length(g - vec2(0., 12.))));
     vec2 uv = vec2(g.x / 21. + .5, 1. - g.y / 29.7); vec4 s = texture2D(sheet, uv), under = texture2D(sheet, uv - vec2(.012, -.004));
-    float along = clamp(dot(g - vec2(12.9, 1.3), vec2(.1191, .9929)), -1.5, 13.5), away = length(g - vec2(12.9, 1.3) - along * vec2(.1191, .9929)); c *= 1. - .35 * (1. - smoothstep(.1, .75, away));
+    float along = clamp(dot(g - vec2(12.9, 1.3), vec2(.1191, .9929)), -1.5, 13.5), away = length(g - vec2(12.9, 1.3) - along * vec2(.1191, .9929)); c *= 1. - .35 * pen * (1. - smoothstep(.1, .75, away));
     vec2 q = uv - vec2(.012, -.004); if (q.x > 0. && q.x < 1. && q.y > 0. && q.y < 1.) c *= 1. - .28 * under.a;
     if (uv.x > 0. && uv.x < 1. && uv.y > 0. && uv.y < 1.) c = c * (1. - s.a) + s.rgb;
     c = mix(c, vec3(.09, .2, .62), fog); }
-  vec3 n; float s, t = pencil(eye, d, n, s); if (t > 0.) { vec3 k = s < -1.45 ? vec3(.13) : s < 0. ? vec3(.93, .8, .6) : s > 12.7 ? vec3(1., .45, .6) : s > 12.1 ? vec3(.8) : vec3(1., .78, .1); c = k * (.5 + .55 * max(0., dot(n, normalize(vec3(-.6, -.78, 1.))))); }
+  vec3 n; float s, t = pencil(eye, d, n, s); if (t > 0. && pen > .5) { vec3 k = s < -1.45 ? vec3(.13) : s < 0. ? vec3(.93, .8, .6) : s > 12.7 ? vec3(1., .45, .6) : s > 12.1 ? vec3(.8) : vec3(1., .78, .1); c = k * (.5 + .55 * max(0., dot(n, normalize(vec3(-.6, -.78, 1.))))); }
   c += glow * .25 * (1. - length(v) * .5); gl_FragColor = vec4(c, 1.); }`;
 const AIM = [0, 10.5, 0];
 const sub = (a, b) => a.map((x, i) => x - b[i]), unit = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
@@ -575,7 +615,7 @@ function viewer(canvas) {
   const gl = canvas.getContext("webgl", { preserveDrawingBuffer: true, antialias: false, alpha: false }); if (!gl) return null;
   const prog = gl.createProgram(); for (const [t, s] of [[gl.VERTEX_SHADER, VERT], [gl.FRAGMENT_SHADER, FRAG]]) { const x = gl.createShader(t); gl.shaderSource(x, s); gl.compileShader(x); if (!gl.getShaderParameter(x, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(x)); gl.attachShader(prog, x); } gl.linkProgram(prog); gl.useProgram(prog);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); gl.enableVertexAttribArray(0); gl.bindAttribLocation(prog, 0, "a"); gl.linkProgram(prog); gl.useProgram(prog); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
-  const at = (n) => gl.getUniformLocation(prog, n), U = Object.fromEntries(["eye", "f", "r", "u", "size", "shift", "zoom", "glow"].map((n) => [n, at(n)])), aniso = gl.getExtension("EXT_texture_filter_anisotropic");
+  const at = (n) => gl.getUniformLocation(prog, n), U = Object.fromEntries(["eye", "f", "r", "u", "size", "shift", "zoom", "glow", "pen"].map((n) => [n, at(n)])), aniso = gl.getExtension("EXT_texture_filter_anisotropic");
   gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
   return {
     load(sheet) { // the sheet is squeezed into a square picture, because old phones only smooth those
@@ -583,9 +623,9 @@ function viewer(canvas) {
       gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
       if (aniso) gl.texParameterf(gl.TEXTURE_2D, aniso.TEXTURE_MAX_ANISOTROPY_EXT, 8);
     },
-    show(eye, { zoom = 1.25, shift = [0, 0], glow = 0, aim = AIM } = {}) {
+    show(eye, { zoom = 1.25, shift = [0, 0], glow = 0, aim = AIM, pen = true } = {}) {
       const f = unit(sub(aim, eye)), r = unit(cross(f, [0, 0, 1])), u = cross(r, f); gl.viewport(0, 0, canvas.width, canvas.height);
-      gl.uniform3fv(U.eye, eye); gl.uniform3fv(U.f, f); gl.uniform3fv(U.r, r); gl.uniform3fv(U.u, u); gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform2fv(U.shift, shift); gl.uniform1f(U.zoom, zoom); gl.uniform1f(U.glow, glow); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform3fv(U.eye, eye); gl.uniform3fv(U.f, f); gl.uniform3fv(U.r, r); gl.uniform3fv(U.u, u); gl.uniform2f(U.size, canvas.width, canvas.height); gl.uniform2fv(U.shift, shift); gl.uniform1f(U.zoom, zoom); gl.uniform1f(U.glow, glow); gl.uniform1f(U.pen, pen ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     },
   };
 }
@@ -725,6 +765,112 @@ const EXAMPLES = {"robot": {"name":"Desk robot, model 1","line":"It was hired to
 "hello": {"name":"HELLO","line":"The letters got up by themselves.","paper":"blank","parts":[{"name":"letters","shape":"word","text":"HELLO","size":[15,1.6,5.4],"at":[0,6,0],"color":"#ff5d8f"},{"name":"bird body","shape":"ball","size":[1.6,1.2,1.3],"at":[6,6,5.3],"color":"#2ec4b6"},{"name":"bird head","shape":"ball","size":[0.9,0.9,0.9],"at":[5.5,5.8,6],"color":"#2ec4b6"},{"name":"bird beak","shape":"cone","size":[0.35,0.35,0.6],"at":[4.85,5.7,6.3],"lean":-90,"color":"#ffb703"},{"name":"bird eye","shape":"ball","size":[0.2,0.2,0.2],"at":[5.25,5.35,6.6],"color":"#1f1a24"}]}};
 return { EXAMPLES };
 })();
+// src/core/pals.js
+const m13 = await (async () => {
+// Small friends that sit on the letters. Each one is about 4 cm tall, stands at [0, 0, 0] and looks at you.
+const part = (shape, size, at, color, more = {}) => ({ shape, size, at, color, ...more });
+const ball = (size, at, color, more) => part("ball", size, at, color, more), cone = (size, at, color, more) => part("cone", size, at, color, more), box = (size, at, color, more) => part("box", size, at, color, more), tube = (size, at, color, more) => part("cylinder", size, at, color, more);
+const eyes = (apart, y, z, s = 0.36, color = "#1f1a24") => ball([s, s * 0.7, s * 1.15], [-apart / 2, y, z], color, { repeat: { count: 2, step: [apart, 0, 0] } });
+const two = (a, step) => ({ ...a, repeat: { count: 2, step: [step, 0, 0] } });
+const animal = (c, belly, ears) => [ball([2.5, 2.2, 2.5], [0, 0, -0.1], c), ball([1.6, 0.8, 1.7], [0, -0.85, 0.15], belly), ball([2.6, 2.2, 2.2], [0, -0.2, 1.8], c), eyes(1, -1.2, 2.9), ball([1.1, 0.8, 0.7], [0, -1.1, 2.15], belly), ball([0.4, 0.35, 0.3], [0, -1.5, 2.55], "#1f1a24"), ...ears];
+const PALS = {
+  fox: ["🦊", animal("#f28c38", "#ffe3c2", [two(cone([0.9, 0.6, 1.1], [-0.8, -0.1, 3.5], "#f28c38"), 1.6), ball([0.55, 0.55, 2.2], [1.5, 0.5, 0.1], "#d9731f", { lean: 25 })])],
+  dog: ["🐶", animal("#c98a4b", "#fff1dc", [two(ball([0.75, 0.8, 1.7], [-1.35, -0.2, 1.75], "#7a4a24"), 2.7)])],
+  bunny: ["🐰", animal("#f4eff7", "#ffffff", [two(ball([0.65, 0.5, 2.2], [-0.6, 0, 3.4], "#f4eff7"), 1.2), two(ball([0.3, 0.3, 1.4], [-0.6, -0.2, 3.8], "#ff9db8"), 1.2)])],
+  bear: ["🐻", animal("#8a5a3b", "#e2bd92", [two(ball([0.95, 0.6, 0.95], [-0.95, 0, 3.35], "#8a5a3b"), 1.9)])],
+  duck: ["🦆", [ball([2.8, 3, 2.2], [0, 0.2, -0.1], "#ffd23f"), ball([2.1, 2.1, 2.1], [0, -0.5, 1.6], "#ffd23f"), ball([1.1, 1.3, 0.45], [0, -1.6, 2.15], "#f3722c"), eyes(0.9, -1.4, 2.75), two(ball([0.6, 1.9, 1.3], [-1.4, 0.3, 0.4], "#f5bf1f"), 2.8)]],
+  penguin: ["🐧", [ball([2.5, 2.3, 3.8], [0, 0, -0.1], "#2b3350"), ball([1.8, 1.2, 2.7], [0, -0.7, 0.1], "#ffffff"), two(ball([0.95, 0.5, 1.05], [-0.45, -0.85, 2.35], "#ffffff"), 0.9), eyes(0.8, -1.2, 2.7), cone([0.6, 0.6, 0.8], [0, -1.35, 2.1], "#ffa62b", { tilt: 90 }), two(ball([0.5, 1, 2], [-1.3, -0.1, 0.8], "#2b3350"), 2.6)]],
+  robot: ["🤖", [box([2.2, 1.7, 1.8], [0, 0, 0], "#4cc3d9"), box([2.6, 2, 1.6], [0, 0, 1.75], "#7bdff2"), eyes(1.1, -1.05, 2.3, 0.5, "#ffd23f"), ball([0.5, 0.3, 0.5], [0, -0.85, 0.7], "#ff5d8f"), tube([0.2, 0.2, 0.8], [0, 0, 3.3], "#39527a"), ball([0.6, 0.6, 0.6], [0, 0, 3.9], "#ff5d8f")]],
+  ghost: ["👻", [tube([2.6, 2.2, 1.8], [0, 0, 0], "#f3f1ff"), ball([2.6, 2.2, 2.6], [0, 0, 0.6], "#f3f1ff"), eyes(0.9, -0.95, 1.95, 0.5), ball([0.5, 0.4, 0.6], [0, -1.05, 1.2], "#1f1a24"), two(ball([0.7, 0.9, 0.7], [-1.4, -0.4, 0.8], "#f3f1ff"), 2.8)]],
+  cake: ["🎂", [tube([3, 3, 1.3], [0, 0, 0], "#8d4f2a"), tube([3.1, 3.1, 0.45], [0, 0, 1.2], "#ff9ec7"), tube([2, 2, 0.9], [0, 0, 1.6], "#ffd0e4"), tube([0.3, 0.3, 1.1], [0, 0, 2.45], "#4cc3d9"), ball([0.42, 0.42, 0.7], [0, 0, 3.45], "#ffb703")]],
+  rocket: ["🚀", [tube([1.7, 1.7, 2.5], [0, 0, 0], "#f4f4fb"), cone([1.7, 1.7, 1.6], [0, 0, 2.5], "#ef476f"), ball([0.9, 0.5, 0.9], [0, -0.75, 1.2], "#38a3e0"), two(box([0.7, 0.3, 1.3], [-1.05, 0, 0], "#ef476f"), 2.1)]],
+  cactus: ["🌵", [cone([2.1, 2.1, 0.1], [0, 0, 1.1], "#6b4226"), tube([2, 2, 1.2], [0, 0, 0], "#e4572e"), tube([1.2, 1.2, 2.3], [0, 0, 1.1], "#2fa866"), ball([1.2, 1.2, 1.2], [0, 0, 2.8], "#2fa866"), two(ball([0.75, 0.75, 1.3], [-0.95, 0, 1.9], "#2fa866"), 1.9), ball([0.75, 0.75, 0.5], [0, -0.1, 3.8], "#ff5d8f"), eyes(0.6, -0.6, 2.35, 0.28)]],
+  snowman: ["⛄", [ball([2.6, 2.6, 2.3], [0, 0, -0.1], "#ffffff"), ball([1.9, 1.9, 1.7], [0, 0, 1.75], "#ffffff"), eyes(0.65, -0.85, 2.6, 0.28), cone([0.35, 0.35, 0.9], [0, -0.85, 2.3], "#ff8c1a", { tilt: 90 }), tube([1.7, 1.7, 0.2], [0, 0, 3.2], "#2b3350"), tube([1.1, 1.1, 0.9], [0, 0, 3.35], "#2b3350"), tube([1.6, 1.6, 0.4], [0, 0, 1.75], "#ef476f")]],
+};
+
+return { PALS };
+})();
+// src/core/yours.js
+const m12 = await (async () => {
+// Somebody's name that stands up off the paper, with friends sitting on it and a message for whoever finds the spot.
+const { PALS } = m13;
+const { LETTERS, strokes, wide } = m3;
+const { parseRecipe } = m1;
+const MOST = { to: 12, by: 20, note: 120, pals: 3 };
+const PAINTS = { party: ["#ff5d8f", "#ffb703", "#2ec4b6", "#5b7cfa", "#a06cf0"], sun: ["#ffb703", "#fb8500"], pink: ["#ff5d8f", "#ff97b7"], mint: ["#19b394", "#57d3b3"], snow: ["#ffffff", "#dde5ff"], red: ["#e63946", "#ff7a68"] };
+const SHEETS = { grid: ["grid", "#ffffff"], lines: ["lines", "#ffffff"], plain: ["blank", "#ffffff"], cream: ["blank", "#fff1d0"], rose: ["blank", "#ffdbe6"], mint: ["grid", "#d9f5e6"] };
+const neat = (v, most) => [...String(v ?? "").replace(/[\u0000-\u001f\u007f\u200b-\u200f\u2028-\u202e\u2066-\u2069]+/g, " ").replace(/ +/g, " ").trim()].slice(0, most).join("").trim();
+const spelled = (v) => [...neat(v, MOST.to).toUpperCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")].filter((c) => c === " " || LETTERS.includes(c)).slice(0, MOST.to).join("").trim();
+// Whatever a link says, this makes something that can stand.
+function clean(d) {
+  const o = d && typeof d === "object" ? d : {}; return { to: neat(o.to, MOST.to), by: neat(o.by, MOST.by), note: neat(o.note, MOST.note), pals: (Array.isArray(o.pals) ? o.pals : []).filter((p) => typeof p === "string" && Object.hasOwn(PALS, p)).slice(0, MOST.pals), paint: typeof o.paint === "string" && Object.hasOwn(PAINTS, o.paint) ? o.paint : "party", sheet: typeof o.sheet === "string" && Object.hasOwn(SHEETS, o.sheet) ? o.sheet : "grid" };
+}
+const GAP = 2.1, Y = 6; // as in font.js, so letters that stand alone line up like a word
+function design(input) {
+  const d = clean(input), word = spelled(d.to), chars = [...word], total = chars.reduce((a, c) => a + (c === " " ? 1.6 : wide(c)) + GAP, -GAP), n = chars.length, high = n > 7 ? 4.4 : n > 4 ? 5.2 : 6, sx = n ? Math.min(high / 7.1, 17 / (total + 1.1)) : 1, parts = [], seats = [];
+  let x = -total / 2, k = 0;
+  for (const c of chars) {
+    const w = c === " " ? 1.6 : wide(c), size = [(w + 1.1) * sx, 1.7, high], mid = (x + w / 2) * sx;
+    if (c !== " ") {
+      parts.push({ name: `letter ${++k}`, shape: "word", text: c, size, at: [mid, Y, 0], color: PAINTS[d.paint][(k - 1) % PAINTS[d.paint].length], floats: "-'".includes(c) });
+      // The best seat on a letter is its highest point, as near to the middle as there is one.
+      const tops = strokes(c, size[0], high).flatMap((s) => { const [x1, z1, x2, z2] = s.line; return [[x1, z1], [x2, z2], [(x1 + x2) / 2, (z1 + z2) / 2]].map(([a, z]) => ({ x: mid + a, z: z + high / 2 + s.thick / 2, off: Math.abs(a) })); }), top = Math.max(...tops.map((t) => t.z));
+      if (!"-'.".includes(c) || !/[^-'. ]/.test(word)) seats.push(tops.filter((t) => t.z > top - 0.05).sort((a, b) => a.off - b.off)[0]);
+    }
+    x += w + GAP;
+  }
+  const big = !n ? 1.6 : n > 7 ? 0.72 : 0.85, m = d.pals.length, room = 3 * big, spots = [];
+  // Friends share the letters: the first one at the start, the last one at the end. On a short name some stand beside it.
+  if (!n) for (let i = 0; i < m; i++) spots.push({ x: (i - (m - 1) / 2) * 3.6 * big, z: 0, y: Y });
+  else {
+    const order = m === 1 ? [n === 1 ? 0 : seats.length - 1] : m === 2 ? [0, seats.length - 1] : [0, Math.floor((seats.length - 1) / 2), seats.length - 1], half = (total / 2 + 0.55) * sx;
+    for (const s of order) { const q = seats[s]; if (spots.every((p) => p.z === 0 || Math.abs(p.x - q.x) >= room)) spots.push({ x: q.x, z: q.z - 0.22, y: Y }); else spots.push({ x: (spots.some((p) => p.z === 0) ? -1 : 1) * (half + room * 0.62), z: 0, y: Y }); }
+  }
+  d.pals.forEach((p, i) => { const s = spots[i]; PALS[p][1].forEach((q, j) => parts.push({ ...q, name: `${p} ${i + 1}, piece ${j + 1}`, size: q.size.map((v) => v * big), at: [s.x + q.at[0] * big, s.y + q.at[1] * big, s.z + q.at[2] * big], ...(q.repeat ? { repeat: { ...q.repeat, step: q.repeat.step.map((v) => v * big) } } : {}) })); });
+  if (!parts.length) return design({ ...d, pals: ["fox"] });
+  return { made: d, recipe: parseRecipe({ name: d.to || "For you", line: d.note, paper: SHEETS[d.sheet][0], paper_color: SHEETS[d.sheet][1], parts }) };
+}
+const hello = (d) => `${d.to ? `${d.to}, ` : ""}${d.by || (d.to ? "somebody" : "Somebody")} drew you something.`;
+const SAMPLE = { to: "Maya", by: "Dad", note: "You found it! I'm so proud of you.", pals: ["fox", "bunny"], paint: "party", sheet: "grid" };
+
+return { MOST, PAINTS, SHEETS, spelled, clean, design, hello, SAMPLE };
+})();
+// src/web/bench.js
+const m14 = await (async () => {
+// "Make one for somebody": who it is for, who sits on the letters, a message, and the colors.
+const { MOST, PAINTS, SHEETS, clean, spelled } = m12;
+const { PALS } = m13;
+const TABS = { who: ["👤", "Who"], pals: ["🦊", "Friends"], note: ["✉️", "Message"], colors: ["🎨", "Colors"] };
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+function maker({ box, show, full }) {
+  let d = clean({}), tab = "who", typing; const order = Object.keys(TABS);
+  const change = (next, slow = false) => { d = { ...d, ...next }; clearTimeout(typing); if (slow) typing = setTimeout(() => { typing = 0; show(d, tab); }, 120); else { typing = 0; show(d, tab); } };
+  const field = (label, key, hold) => { const long = key === "note", f = el(long ? "textarea" : "input", { ...(long ? { rows: 2 } : { type: "text" }), maxLength: MOST[key], value: d[key], placeholder: hold, autocomplete: "off", enterKeyHint: "done", oninput: () => { if (key === "to") tell(f.value); change({ [key]: f.value }, true); }, onkeydown: (e) => { if (e.key === "Enter") { e.preventDefault(); f.blur(); } } }); f.setAttribute("aria-label", label); return f; };
+  const why = el("p", { className: "why" }), tell = (v) => { why.textContent = v.trim() && !spelled(v) ? "I can't build these letters yet, but their name goes on top." : `Up to ${MOST.to} letters fit on the paper.`; };
+  const pick = (on, label, act, ...kids) => { const b = el("button", { type: "button", className: "pick", title: label, onclick: act }, ...kids); b.setAttribute("aria-label", label); if (on !== null) b.setAttribute("aria-pressed", String(on)); return b; };
+  const rows = {
+    who: () => { tell(d.to); return [el("div", { className: "row who" }, el("label", {}, "For", field("Who is it for?", "to", "Maya")), el("label", {}, "from", field("Who is it from?", "by", "you"))), why]; },
+    // Tap a friend to put them on, tap again to take them off.
+    pals: () => [el("div", { className: "pals" }, ...Object.entries(PALS).map(([k, [face]]) => pick(d.pals.includes(k), k, () => { const on = d.pals.includes(k); if (!on && d.pals.length >= MOST.pals) { full(); return; } change({ pals: on ? d.pals.filter((p) => p !== k) : [...d.pals, k] }); draw(); }, face)))],
+    note: () => [field("Your message", "note", "You found it! I'm so proud of you."), el("div", { className: "row ideas" }, ...["Happy birthday!", "I miss you.", "You always find a way."].map((t) => pick(d.note === t, t, () => { change({ note: t }); draw(); }, t)))],
+    colors: () => [el("div", { className: "row paints" }, ...Object.entries(PAINTS).map(([k, l]) => pick(d.paint === k, `${k} letters`, () => { change({ paint: k }); draw(); }, ...l.map((c) => { const i = el("b"); i.style.background = c; return i; })))), el("div", { className: "row sheets" }, ...Object.entries(SHEETS).map(([k, [kind, c]]) => { const b = pick(d.sheet === k, `${k} paper`, () => { change({ sheet: k }); draw(); }); b.classList.add(`on-${kind}`); b.style.backgroundColor = c; return b; }))],
+  };
+  function draw() {
+    const tabs = el("div", { className: "tabs" }); tabs.setAttribute("role", "tablist");
+    for (const [k, [icon, name]] of Object.entries(TABS)) { const b = el("button", { type: "button", onclick: () => go(k) }, el("span", { textContent: icon }), name); b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(tab === k)); tabs.append(b); }
+    box.replaceChildren(tabs, el("div", { className: `tray at-${tab}` }, ...rows[tab]()));
+  }
+  const now = () => { if (typing) { clearTimeout(typing); typing = 0; show(d, tab); } }, go = (k) => { now(); tab = k; draw(); show(d, tab); };
+  return {
+    // Every step leads on to the next one, so nobody misses a part.
+    next() { const to = order[order.indexOf(tab) + 1]; if (!to) return false; go(to); return true; }, get last() { return tab === order.at(-1); },
+    start(old) { d = clean(old ?? { pals: ["fox"] }); tab = "who"; box.hidden = false; draw(); show(d, tab); },
+    done() { now(); box.hidden = true; return clean(d); }, leave() { clearTimeout(typing); typing = 0; box.hidden = true; },
+  };
+}
+
+return { maker };
+})();
 // src/web/app.js
 const m0 = await (async () => {
 const { parseRecipe, RecipeError } = m1;
@@ -735,10 +881,12 @@ const { viewer, frame, AIM } = m8;
 const { wake, mute, isMuted, tape, found, lost, music } = m9;
 const { copyNow, send, shelfOf, chatTrip } = m10;
 const { EXAMPLES } = m11;
+const { design, clean, hello, SAMPLE, MOST } = m12;
+const { maker } = m14;
 
 const $ = (id) => document.getElementById(id), canvas = $("stage"), online = location.protocol.startsWith("http"), D = Math.PI / 180;
 const eyes = viewer(canvas), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-let current = null, sheet = null, problems = [], failed = null, link = "", film = null, here = false, glow = 0, trip = null, busy = 0, points = [], windows = false, deep = false;
+let current = null, sheet = null, problems = [], failed = null, link = "", film = null, here = false, glow = 0, trip = null, busy = 0, points = [], windows = false, deep = false, yours = null, sway = null, seat = null;
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("standhere");
@@ -752,35 +900,40 @@ const R = Math.hypot(EYE[0] - AIM[0], EYE[1] - AIM[1], EYE[2] - AIM[2]), SPOT = 
 const place = ({ a, b }) => [AIM[0] + R * Math.cos(b * D) * Math.sin(a * D), AIM[1] - R * Math.cos(b * D) * Math.cos(a * D), AIM[2] + R * Math.sin(b * D)];
 const off = ({ a, b }) => Math.acos(Math.min(1, Math.sin(b * D) * Math.sin(SPOT.b * D) + Math.cos(b * D) * Math.cos(SPOT.b * D) * Math.cos((a - SPOT.a) * D))) / D;
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2), mix = (p, q, t) => ({ a: p.a + (q.a - p.a) * t, b: p.b + (q.b - p.b) * t });
-function arrive() { if (here) return; here = true; glow = 1; found(); words(); }
-function leave() { if (!here) return; here = false; lost(); words(); }
+function arrive() { if (here) return; here = true; if (yours && yours.phase !== "gift") return; if (yours) { yours.phase = "found"; party(); } glow = 1; found(); words(); }
+function leave() { if (!here) return; here = false; if (yours) return; lost(); words(); }
 function words() {
-  document.body.classList.toggle("there", here);  if (!current) return; if (problems.length && !here) { $("title").textContent = "Almost there"; $("line").textContent = "Copy the fix request and paste it into your AI."; $("go").textContent = "Take me to the spot"; $("heat").hidden = true; return; }
-  const own = !$("shelf").querySelector("[aria-current=true]:not([data-mine])"); $("title").textContent = here || own ? current.name : deep ? "From one spot, this is a deep hole" : "From one spot, this stands up"; $("line").textContent = here ? current.line : own ? "Drag to find the one spot where it comes alive." : "Drag to walk around the table and find it."; $("go").textContent = here ? "Walk away" : "Take me to the spot"; $("heat").hidden = here;
+  yoursWords(); if (yours) return;
+  document.body.classList.toggle("there", here);  if (!current) return; if (problems.length && !here) { $("title").textContent = "Almost there"; $("line").textContent = "Copy the fix request and paste it into your AI."; $("go").textContent = "Take me there"; $("heat").hidden = true; return; }
+  const own = !$("shelf").querySelector("[aria-current=true]:not([data-mine])"); $("title").textContent = here || own ? current.name : deep ? "From one spot, this is a deep hole" : "This drawing stands up"; $("line").textContent = here ? current.line : own ? "Drag to find the one spot where it comes alive." : "Drag to walk around the table and find it."; $("go").textContent = here ? "Walk away" : "Take me there"; $("heat").hidden = here;
 }
 function heat() { const d = off(me), [t, n] = d > 38 ? ["Cold", 1] : d > 24 ? ["Warmer", 2] : d > 11 ? ["Hot", 3] : ["Very hot", 4]; if ($("heat").textContent !== t) { $("heat").textContent = t; $("heat").dataset.n = n; } }
 const walk = (to, long = 1.7) => { trip = { from: { ...me }, to, t: 0, long: calm ? 0.01 : long }; };
-$("go").onclick = () => { if (film) return; wake(); if (here) { leave(); walk({ ...SIDE }); } else walk(SPOT); };
+$("go").onclick = () => { if (film) return; wake(); if (yours) { $("hand").hidden = true; if (yours.phase === "found") { here = false; yours.phase = "gift"; words(); walk({ ...SIDE }); } else walk(SPOT, 2.6); return; } if (here) { leave(); walk({ ...SIDE }); } else walk(SPOT); };
 
-$("mine").onclick = () => $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
 let grab = null;
-canvas.addEventListener("pointerdown", (e) => { if (film) return; wake(); trip = null; grab = { x: e.clientX, y: e.clientY, ...me }; canvas.setPointerCapture(e.pointerId); });
+canvas.addEventListener("pointerdown", (e) => { if (film) return; wake(); $("hand").hidden = true; clearTimeout(rested); sway = trip = null; grab = { x: e.clientX, y: e.clientY, ...me }; canvas.setPointerCapture(e.pointerId); });
 // A finger moves you sideways only, because up and down scrolls the page.
 canvas.addEventListener("pointermove", (e) => { if (!grab) return; const k = 0.32; me.a = Math.max(-170, Math.min(170, grab.a - (e.clientX - grab.x) * k)); me.b = e.pointerType === "touch" ? SPOT.b + (SIDE.b - SPOT.b) * Math.min(1, Math.abs(me.a) / 45) : Math.max(16, Math.min(84, grab.b + (e.clientY - grab.y) * k * 0.7)); near(); });
-for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { grab = null; });
+for (const t of ["pointerup", "pointercancel"]) canvas.addEventListener(t, () => { grab = null; back(); });
 function near() { const d = off(me); if (!here && d < 4) { grab = null; walk(SPOT, 0.25); } else if (here && d > 7) leave(); }
-canvas.addEventListener("keydown", (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key]; if (!s || film) return; e.preventDefault(); wake(); trip = null; me.a = Math.max(-170, Math.min(170, me.a + s[0])); me.b = Math.max(16, Math.min(84, me.b + s[1])); near(); });
+canvas.addEventListener("keydown", (e) => { const s = { ArrowLeft: [-4, 0], ArrowRight: [4, 0], ArrowUp: [0, 3], ArrowDown: [0, -3] }[e.key]; if (!s || film) return; e.preventDefault(); wake(); $("hand").hidden = true; sway = trip = null; back(); me.a = Math.max(-170, Math.min(170, me.a + s[0])); me.b = Math.max(16, Math.min(84, me.b + s[1])); near(); });
 
+// While you make one, and on the first screen, you always come back to the spot after looking around.
+let rested; function back() { clearTimeout(rested); if (yours && !/^(gift|found)$/.test(yours.phase)) rested = setTimeout(() => { if (!grab && yours && !film) { walk(SPOT, 0.9); if (yours.phase !== "make") sway = { t: -0.9 }; } }, 1400); }
+// Shows the trick by itself: it stands, you walk away, it is flat, you come back.
+function swing(dt) { sway.t += dt; if (sway.t < 0) return; const t = sway.t % 8.6, k = t < 2.8 ? 0 : t < 4.8 ? ease((t - 2.8) / 2) : t < 6 ? 1 : ease(1 - Math.min(1, (t - 6) / 2)); Object.assign(me, mix(SPOT, SIDE, k)); }
 let last = 0;
 function tick(now) {
   const dt = Math.min(0.1, (now - last) / 1000 || 0); last = now;
   if (trip && !film) { trip.t += dt; const k = Math.min(1, trip.t / trip.long); Object.assign(me, mix(trip.from, trip.to, ease(k))); if (k === 1) { const done = trip.to === SPOT; trip = null; if (done) arrive(); } }
-  glow = Math.max(0, glow - dt * 1.6); heat();
+  if (sway && !film && !grab && !trip) swing(dt); glow = Math.max(0, glow - dt * 1.6); heat();
   if (film) film.tick(dt);
   else if (sheet && eyes) {
     const dpr = Math.min(2, devicePixelRatio || 1), w = Math.round(canvas.clientWidth * dpr), h = Math.round(canvas.clientHeight * dpr); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
-    const wide = innerWidth > 820, area = wide ? [372 + 40, 158, canvas.clientWidth - 40, canvas.clientHeight - 176] : [14, 160, canvas.clientWidth - 14, canvas.clientHeight - 162];
-    eyes.show(place(me), { ...frame(place(me), points, area, canvas.clientWidth, canvas.clientHeight), glow });
+    const wide = innerWidth > 820, area = yours ? roomFor(wide) : wide ? [372 + 40, 158, canvas.clientWidth - 40, canvas.clientHeight - 176] : [14, Math.max(160, $("words").getBoundingClientRect().bottom + scrollY + 10), canvas.clientWidth - 14, canvas.clientHeight - 162];
+    const f = frame(place(me), yours && !wide ? points.slice(2) : points, area, canvas.clientWidth, canvas.clientHeight); if (yours && seat) { const k = calm ? 1 : 1 - Math.exp(-dt * 9); f.zoom = seat.zoom + (f.zoom - seat.zoom) * k; f.shift = f.shift.map((v, i) => seat.shift[i] + (v - seat.shift[i]) * k); } seat = f;
+    eyes.show(place(me), { ...f, glow, pen: wide || !yours });
   }
   requestAnimationFrame(tick);
 }
@@ -798,12 +951,12 @@ const rest = () => new Promise((r) => setTimeout(r));
 // Draws in short turns, so that the page never freezes. Stops when "drop" says so.
 async function slowly(g, drop, tell) { for (let until = performance.now() + 30; ;) { const { done, value } = g.next(); if (done) return value; if (performance.now() > until) { tell?.(value); await rest(); if (drop?.()) return null; until = performance.now() + 30; } } }
 async function open(input, { key = null, shared = false } = {}) {
-  let recipe;
+  let recipe; if (typeof input === "string" && input.startsWith('{"stand":')) try { showYours(clean(JSON.parse(input).stand), "done", key); return true; } catch { /* then it is read like any other answer */ }
   try { recipe = parseRecipe(input); } catch (e) {
     if (!(e instanceof RecipeError)) console.error(e); failed = shared ? null : input;
     trouble(typeof input === "string" && !/\{\s*["\u201c\u201d]/.test(input) ? "That isn't a drawing yet" : "Your AI slipped up. Send it this:", e instanceof RecipeError ? e.problems : ["standhere couldn't draw this. Ask your AI for a simpler scene."], { fixable: !shared }); return false;
   }
-  current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
+  if (yours) leaveYours(); current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   here = false; trip = null; Object.assign(me, SIDE); words(); document.title = `${recipe.name}, a standhere drawing`; canvas.setAttribute("aria-label", `A sheet of paper on a table. From the right spot you see: ${recipe.name}. ${recipe.line}`);
   await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return false; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
   const report = judge(recipe); deep = report.deep > report.tall; if (!report.works) trouble("The trick doesn't quite work yet", report.problems); words();
@@ -835,9 +988,9 @@ function forPrint(s) {
 $("print").onclick = async () => {
   if (film || !current || $("print").disabled) return; $("print").disabled = true; const recipe = current;
   try {
-    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; });
+    const s = await slowly(draw(stage(recipe), 1654), null, (part) => { $("print").textContent = `Drawing ${Math.round(part * 100)}%`; $("sheet").textContent = `${Math.round(part * 100)}%`; });
     const img = $("paper").querySelector("img"); img.src = forPrint(s).toDataURL("image/png"); await img.decode(); $("paper").querySelector(".cut").textContent = !s.cut ? "" : windows ? "Cut along the dashes, windows too. " : "Cut along the dashed line. "; print();
-  } finally { $("print").disabled = false; $("print").textContent = "Print it"; }
+  } finally { $("print").disabled = false; $("print").textContent = $("sheet").textContent = "Print it"; }
 };
 
 // Films the reveal in a square, with sound, right here in the browser.
@@ -877,11 +1030,12 @@ async function unpack(s) {
   return out + decoder.decode();
 }
 // The link is made as soon as a drawing opens, because Safari only allows copying right at the click.
-function makeLink() { const r = current; if (online) pack(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#paper=${z}`; }, () => {}); }
+function makeLink() { const r = current, d = yours?.d; if (online) pack(d ?? r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#${d ? "name" : "paper"}=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
 $("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Can they find the spot?", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new drawing."], { fixable: false });
 async function fromLink() {
+  if (location.hash.startsWith("#name=")) { const h = location.hash.match(/^#name=([\w-]{1,4000})$/); try { const d = clean(JSON.parse(await unpack(h[1]))); if (!d.to && !d.pals.length) throw new Error("empty"); showYours(d, "gift"); return true; } catch { brokenLink(); return false; } }
   if (!location.hash.startsWith("#paper=")) return false; const m = location.hash.match(/^#paper=([\w-]+)$/) ?? [];
   try { if (!m[1] || m[1].length > 20000) throw new Error("too long"); return await open(JSON.parse(await unpack(m[1])), { shared: true }); } catch { brokenLink(); return false; }
 }
@@ -898,6 +1052,7 @@ function showMine(now = "") {
   });
 }
 $("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
+{ const b = document.createElement("button"); b.dataset.key = "name"; b.title = "A name"; b.setAttribute("aria-label", "A name that stands up"); b.textContent = "👧"; b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; showYours(SAMPLE, "sample", "name"); scrollTo({ top: 0 }); }; $("shelf").append(b); }
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
@@ -906,8 +1061,48 @@ if (!eyes) toast("This browser can't show the table, but printing works.");
 // On a phone the first screen starts with a way to make your own.
 { const b = document.createElement("button"); b.id = "begin"; b.setAttribute("aria-label", "Make your own"); b.append(Object.assign(document.createElement("span"), { textContent: "+" }), Object.assign(document.createElement("small"), { textContent: "Make your own" })); b.onclick = () => { $("wish").scrollIntoView({ block: "center" }); $("wish").focus({ preventScroll: true }); }; $("shelf").prepend(b); }
 showMine();
+// A name for somebody, made by hand. It is drawn roughly while you type and finely when you stop.
+const bench = maker({ box: $("bench"), full: () => say(`${MOST.pals} friends is all it can carry.`, "Tap one again to take them off."), show: (d, tab) => { showYours(d, "make"); say(...{ who: ["Who is it for?", "Their name gets up off the paper."], pals: ["Who sits on it?", `Pick up to ${MOST.pals} friends.`], note: [d.note.trim() || "What do you want to tell them?", d.note.trim() ? "They read this when they find the spot." : ""], colors: ["Pick the colors.", ""] }[tab]); $("mine").textContent = bench.last ? "Done" : "Next"; } });
+function say(a, b) { $("title").textContent = a; $("line").textContent = b; $("title").classList.toggle("long", a.length > 44); }
+function leaveYours() { yours = sway = seat = null; clearTimeout(rested); bench.leave(); words(); }
+const put = (s) => { sheet = s; eyes?.load(s); points = visible(s); };
+async function sketch(recipe) {
+  const job = ++busy, st = stage(recipe), drop = () => job !== busy; await rest(); const busyNow = yours?.phase === "make", rough = await slowly(draw(st, busyNow ? 460 : 680), drop); if (!rough) return; put(rough);
+  if (busyNow) await new Promise((r) => setTimeout(r, 240)); if (drop()) return; const fine = await slowly(draw(st, 1000), drop); if (fine) { put(fine); windows = hasWindows(fine); }
+}
+function showYours(d, phase, key = null) {
+  const made = design(d), was = yours; if (!was) { trouble("", []); seat = null; } const same = JSON.stringify([current?.parts, current?.paper, current?.paper_color]) === JSON.stringify([made.recipe.parts, made.recipe.paper, made.recipe.paper_color]);
+  current = made.recipe; yours = { d: made.made, phase }; failed = null; link = ""; deep = false; clearTimeout(rested);
+  if (phase === "gift") { here = false; sway = trip = null; Object.assign(me, SIDE); } else if (phase === "make") { sway = null; if (off(me) > 0.5 && !trip) walk(SPOT, 0.8); } else { if (was) walk(SPOT, 0.8); else { trip = null; Object.assign(me, SPOT); } sway = calm ? null : { t: 0 }; }
+  if (!same || !sheet || !was) sketch(made.recipe); if (phase !== "make") bench.leave();
+  canvas.setAttribute("aria-label", `A sheet of paper on a table${yours.d.to ? ` with the name ${yours.d.to}` : ""}. Press the arrow keys to walk around it.`);
+  if (key !== null) for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key)); document.title = phase === "gift" ? hello(yours.d) : "standhere: make a name stand up off the paper"; $("facts").textContent = ""; words(); if (phase !== "make") makeLink();
+}
+// The part of the screen between the words and the buttons.
+function roomFor(wide) { const top = $("words").getBoundingClientRect().bottom + (getComputedStyle($("words")).position === "fixed" ? 0 : scrollY) + (wide ? 34 : 22), low = yours.phase === "make" ? 284 : yours.phase === "found" ? 116 + canvas.clientHeight * (wide ? 0.05 : 0.1) : yours.phase === "gift" ? 116 : 162; return [wide ? (document.body.classList.contains("solo") ? 60 : 412) : 24, Math.min(top, canvas.clientHeight - low - 120), canvas.clientWidth - (wide ? 60 : 24), canvas.clientHeight - low]; }
+// What the page says, and which buttons are there.
+function yoursWords() {
+  const p = yours?.phase, d = yours?.d, B = document.body.classList; B.toggle("solo", !!yours && !B.contains("open")); B.toggle("yours", !!yours); B.toggle("making", p === "make"); B.toggle("alone", /^(make|gift|found)$/.test(p)); B.toggle("gift", /^(gift|found)$/.test(p)); if (!yours) { $("whole").hidden = $("edit").hidden = $("sheet").hidden = $("hand").hidden = true; $("go").hidden = $("mine").hidden = false; $("mine").textContent = "Make one"; return; }
+  B.remove("there"); $("whole").hidden = !/^(sample|done)$/.test(p) || B.contains("open"); $("go").hidden = !/^(gift|found)$/.test(p); $("go").textContent = p === "found" ? "Again" : "Take me there"; $("edit").hidden = $("sheet").hidden = p !== "done"; $("mine").hidden = p === "gift"; $("heat").hidden = p !== "gift"; $("hand").hidden = p !== "gift";
+  $("mine").textContent = p === "done" ? "Send it" : p === "found" ? "Make one back" : p === "make" ? (bench.last ? "Done" : "Next") : "Make one";
+  if (p === "sample") say("Make a name stand up.", "Hide a message in it and send it to someone."); if (p === "done") say(d.to ? `Ready for ${d.to}.` : "Ready to send.", "They have to find the spot to read your message."); if (p === "gift") say(hello(d), "Drag to walk around the table, until it stands up."); if (p === "found") say(d.note || (d.to ? `You found it, ${d.to}!` : "You found it!"), d.by);
+}
+$("mine").onclick = () => {
+  if (film) return; wake(); const p = yours?.phase;
+  if (p === "make") { if (!bench.next()) { const d = bench.done(); kept.keep({ name: d.to || "Yours", text: JSON.stringify({ stand: d }) }); showMine("mine0"); showYours(d, "done", "mine0"); } return; }
+  if (p === "done") { sendYours(); return; }
+  history.replaceState(null, "", location.pathname + location.search); document.body.classList.remove("open"); scrollTo({ top: 0 }); bench.start(p === "found" ? { to: yours.d.by, by: yours.d.to, pals: ["bunny"] } : null);
+};
+$("edit").onclick = () => { if (!film && yours) bench.start(yours.d); }; $("sheet").onclick = () => $("print").click();
+$("whole").onclick = () => { document.body.classList.add("open"); words(); if (innerWidth <= 820) $("panel").scrollIntoView({ behavior: calm ? "auto" : "smooth" }); };
+function sendYours() {
+  const b = $("mine"), done = (t) => { b.textContent = t; if (t === "Copied" && yours?.phase === "done") say("Link copied.", `Now paste it in a chat${yours.d.to ? ` with ${yours.d.to}` : ""}.`); clearTimeout(sendYours.timer); sendYours.timer = setTimeout(() => { if (yours?.phase === "done") b.textContent = "Send it"; }, 3000); };
+  if (link) send({ title: hello(yours.d), url: link, copied: "Copied", say: done }); else send({ title: hello(yours.d), text: JSON.stringify(current), copied: "Copied", say: done });
+}
+// Bits of paper when a friend finds the spot.
+function party() { if (calm) return; const box = document.createElement("div"); box.className = "party"; for (let i = 0; i < 44; i++) { const b = document.createElement("i"), a = Math.random() * 6.28, r = 90 + Math.random() * Math.min(innerWidth, 620) * 0.42; b.style.cssText = `background:${["#ff5d8f", "#ffd23f", "#2ec4b6", "#ffffff", "#a06cf0"][i % 5]};--x:${Math.cos(a) * r}px;--y:${Math.sin(a) * r * 0.8 - 60}px;--r:${Math.random() * 900 - 450}deg;animation-delay:${Math.random() * 0.12}s`; box.append(b); } document.body.append(box); setTimeout(() => box.remove(), 2600); }
 const given = $("drawing-recipe"); // set when an AI agent saved this page with a drawing inside
-if (!(await fromLink())) { const [key, r] = Object.entries(EXAMPLES)[0]; if (!(given && (await open(given.textContent, { shared: true })))) await open(r, { key }); if (location.hash.startsWith("#paper=")) brokenLink(); }
+if (!(await fromLink())) { if (!(given && (await open(given.textContent, { shared: true })))) { if (kept.away) { const [key, r] = Object.entries(EXAMPLES)[0]; await open(r, { key }); } else showYours(SAMPLE, "sample", "name"); } if (/^#(paper|name)=/.test(location.hash)) brokenLink(); }
 requestAnimationFrame(tick);
 window.standhere = { me, get here() { return here; }, get sheet() { return sheet; } };
 
