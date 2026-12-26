@@ -13,7 +13,7 @@ let current = null, sheet = null, problems = [], failed = null, link = "", film 
 
 function toast(message) { $("toast").textContent = message; $("toast").classList.add("on"); clearTimeout(toast.timer); toast.timer = setTimeout(() => $("toast").classList.remove("on"), 3200); }
 const copy = async (value, done) => toast((await copyNow(value)) ? done : "Your browser didn't allow copying."), kept = shelfOf("standhere");
-function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. Copy your AI's whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
+function trouble(title, list, { fixable = true } = {}) { const again = /^That isn/.test(title); if (again) list = ["This looks like ordinary chat. If your AI asked you something, answer it there first. Then copy its whole answer and paste it here. If it only chatted, send my request again."]; $("fix").textContent = again ? "Copy my request again" : "Copy a fix request for my AI"; $("fix").dataset.again = again ? "1" : "";
   problems = list; $("fix").hidden = !fixable; $("trouble").hidden = !list.length; $("trouble").querySelector("h3").textContent = title;
   $("trouble").querySelector("ul").replaceChildren(...list.map((p) => Object.assign(document.createElement("li"), { textContent: p.replace(/, or add "floats": true if that is the idea/, "") })));
 }
@@ -76,7 +76,7 @@ async function open(input, { key = null, shared = false } = {}) {
   }
   current = recipe; failed = null; link = ""; const job = ++busy; trouble("", []); for (const b of $("shelf").children) b.setAttribute("aria-current", String(b.dataset.key === key));
   here = false; trip = null; Object.assign(me, SIDE); words(); document.title = `${recipe.name}, a standhere drawing`; canvas.setAttribute("aria-label", `A sheet of paper on a table. From the right spot you see: ${recipe.name}. ${recipe.line}`);
-  await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return true; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
+  await rest(); const s = await slowly(draw(stage(recipe), 1000), () => job !== busy); if (!s) return false; sheet = s; eyes?.load(s); points = visible(s); windows = hasWindows(s);
   const report = judge(recipe); deep = report.deep > report.tall; if (!report.works) trouble("The trick doesn't quite work yet", report.problems); words();
   $("facts").textContent = report.deep > report.tall ? `It seems to go ${report.deep} cm down into the paper.` : `It seems to stand ${report.tall} cm tall.`; makeLink(); return true;
 }
@@ -150,7 +150,7 @@ async function unpack(s) {
 // The link is made as soon as a drawing opens, because Safari only allows copying right at the click.
 function makeLink() { const r = current; if (online) pack(r).then((z) => { if (r === current) link = `${location.origin}${location.pathname}#paper=${z}`; }, () => {}); }
 if (!online) $("share").textContent = "Copy to share";
-$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Can they find the spot?", say: toast }); else if (current) copy(JSON.stringify(current, null, 2), "Copied. Your friend can paste it into step 2."); };
+$("share").onclick = () => { if (link) send({ title: document.title, url: link, copied: "Link copied. Can they find the spot?", say: toast }); else if (current) send({ title: document.title, text: JSON.stringify(current, null, 2), copied: "Copied. Your friend can paste it into step 2.", say: toast }); };
 const brokenLink = () => trouble("This link is broken", ["Part of the link is missing. Ask for it again, or start a new drawing."], { fixable: false });
 async function fromLink() {
   if (!location.hash.startsWith("#paper=")) return false; const m = location.hash.match(/^#paper=([\w-]+)$/) ?? [];
@@ -168,7 +168,7 @@ function showMine(now = "") {
     b.setAttribute("aria-current", String(b.dataset.key === now)); b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(o.text, { key: b.dataset.key }); scrollTo({ top: 0 }); }; $("shelf").insertBefore(b, at);
   });
 }
-$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); toast("Forgotten. Nothing of yours is kept here now."); };
+$("forget").onclick = () => { kept.clear(); $("wish").value = ""; travel.home(); showMine(); travel.clean(); toast("Forgotten. Nothing of yours is kept here now."); };
 for (const [key, r] of Object.entries(EXAMPLES)) {
   const b = document.createElement("button"); b.dataset.key = key; b.setAttribute("aria-label", r.name); b.title = r.name; b.textContent = FACES[key];
   b.onclick = () => { if (film) return; history.replaceState(null, "", location.pathname + location.search); $("answer").value = ""; open(r, { key }); if (innerWidth <= 820) scrollTo({ top: 0, behavior: "smooth" }); }; $("shelf").append(b);
